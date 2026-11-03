@@ -38,7 +38,8 @@ const download = async ({ repo, path, commit }, into) => {
     const target = join(into, ...blob.path.slice(prefix.length).split('/'))
 
     mkdirSync(dirname(target), { recursive: true })
-    writeFileSync(target, await rawBytes(repo, commit, blob.path))
+    // Empty files have nothing to fetch, and in CI raw.githubusercontent.com answered some of them with HTTP 501.
+    writeFileSync(target, blob.size === 0 ? '' : await rawBytes(repo, commit, blob.path))
   }, 12)
 }
 
@@ -66,16 +67,20 @@ let numbered = 0
 const check = async one => {
   const dir = join(root, String(numbered++))
 
-  mkdirSync(dir, { recursive: true })
-
-  try {
+  const attempt = async () => {
+    rmSync(dir, { recursive: true, force: true })
+    mkdirSync(dir, { recursive: true })
     await download(one, dir)
 
+    return verdictOf(await dryRun(dir))
+  }
+
+  try {
     try {
-      return { ...one, ...verdictOf(await dryRun(dir)) }
+      return { ...one, ...(await attempt()) }
     } catch {
-      // A slow runner or a busy server should not cost a package its place.
-      return { ...one, ...verdictOf(await dryRun(dir)), attempts: 2 }
+      // A slow runner, a busy server or a failed download should not cost a package its place.
+      return { ...one, ...(await attempt()), attempts: 2 }
     }
   } catch (error) {
     const message = String(error.stderr || error.message).replace(/\u001b\[[0-9;]*m/g, '').trim()
