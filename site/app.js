@@ -55,9 +55,7 @@ const COLUMNS = [
     label: 'Company',
     value: company => company.name.toLowerCase(),
     cell: company => [
-      company.avatar
-        ? el('img', { class: 'avatar', src: company.avatar, width: '40', height: '40', alt: '', loading: 'lazy' })
-        : el('span', { class: 'avatar initials', style: `--hue:${hueOf(company.name)}`, 'aria-hidden': 'true' }, initialsOf(company.name)),
+      el('span', { class: 'initials', style: `--hue:${hueOf(company.name)}`, 'aria-hidden': 'true' }, initialsOf(company.name)),
       el('div', { class: 'who' },
         el('a', { class: 'open', href: `companies/${company.id}/` }, company.name),
         el('p', {}, company.description),

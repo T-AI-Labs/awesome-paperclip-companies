@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 
 import { compact, hueOf, initialsOf, installOf, orgOf, packageUrl, reportsBelow } from '../site/shared.js'
 
@@ -97,7 +97,7 @@ const companyPage = company => {
     <div class="company-layout">
       <div class="panel">
         <div>
-          <div class="title">${company.avatar ? `<img class="avatar" src="../../${esc(company.avatar)}" width="48" height="48" alt="">` : `<span class="avatar initials" style="--hue:${hueOf(company.name)}" aria-hidden="true">${esc(initialsOf(company.name))}</span>`}<h1>${esc(company.name)}</h1></div>
+          <div class="title"><span class="initials" style="--hue:${hueOf(company.name)}" aria-hidden="true">${esc(initialsOf(company.name))}</span><h1>${esc(company.name)}</h1></div>
           <p class="lead">${esc(company.description)}</p>
           <div class="byline">
             ${company.authors.length > 0 ? `<span>by ${esc(company.authors.join(', '))}</span>` : ''}
@@ -157,7 +157,6 @@ const companyPage = company => {
 rmSync(out, { recursive: true, force: true })
 mkdirSync(join(out, 'data'), { recursive: true })
 cpSync('site', out, { recursive: true })
-cpSync(join(dirname(companiesPath), 'avatars'), join(out, 'avatars'), { recursive: true })
 cpSync(companiesPath, join(out, 'data/companies.json'))
 cpSync('data/categories.json', join(out, 'data/categories.json'))
 

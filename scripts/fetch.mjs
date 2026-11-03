@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 
 import yaml from 'js-yaml'
 
@@ -146,40 +146,6 @@ for (const { repo, companies: known } of sources) {
       console.warn(`${repo}/${path}: unreadable YAML, left out: ${error.reason}`)
     }
   }
-}
-
-const avatarsDir = join(dirname(outPath), 'avatars')
-
-rmSync(avatarsDir, { recursive: true, force: true })
-mkdirSync(avatarsDir, { recursive: true })
-
-const avatars = new Map()
-
-const readAvatar = async owner => {
-  const response = await fetch(`https://github.com/${owner}.png?size=96`)
-  const extension = /^image\/(png|jpeg|gif|webp)/.exec(response.headers.get('content-type') ?? '')?.[1]
-
-  if (!response.ok || extension === undefined) return null
-
-  const file = `${owner}.${extension}`
-  writeFileSync(join(avatarsDir, file), Buffer.from(await response.arrayBuffer()))
-
-  return `avatars/${file}`
-}
-
-const avatarOf = owner => {
-  if (!avatars.has(owner)) avatars.set(owner, readAvatar(owner))
-
-  return avatars.get(owner)
-}
-
-// An avatar can show a person, so it appears only with the owner's consent, recorded in this file; everyone else gets initials.
-const consented = new Set(JSON.parse(readFileSync('data/avatar-consent.json', 'utf8')).map(one => one.owner.toLowerCase()))
-
-for (const company of companies) {
-  const owner = [company.source?.repo, company.repo].filter(Boolean).map(repo => repo.split('/')[0]).find(one => consented.has(one.toLowerCase()))
-
-  company.avatar = owner === undefined ? null : await avatarOf(owner)
 }
 
 const ids = companies.map(company => company.id)
