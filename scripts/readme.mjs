@@ -162,7 +162,7 @@ ${lists}
 
 ## How every company is tested
 
-1. **Found.** A GitHub search finds every \`COMPANY.md\` of the Agent Companies format. Only packages with a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not.
+1. **Found.** A GitHub search finds every \`COMPANY.md\` of the Agent Companies format. Only packages with an English description, a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not.
 2. **Tested.** Every week, CI imports each package as a dry run into a throwaway Paperclip. Last run: ${checkedAt.slice(0, 10)} on Paperclip ${paperclipVersion}.
 3. **Dropped.** A package that fails after one retry leaves the list until it passes again.
 
@@ -194,12 +194,12 @@ This list doesn't measure that. Agents use the AI provider you connect, so costs
 <details>
 <summary><b>Why is a company I know missing?</b></summary>
 <br>
-It may have no license file, a license that restricts use (non-commercial, copyleft, source-available), be a copy of a catalog company, have fewer than two agents, or have failed the import test. <a href="${REPO}/issues/new?template=suggest-company.yml">Suggest it</a> and we'll take a look.
+It may have no English description, no license file, a license that restricts use (non-commercial, copyleft, source-available), be a copy of a catalog company, have fewer than two agents, or have failed the import test. <a href="${REPO}/issues/new?template=suggest-company.yml">Suggest it</a> and we'll take a look.
 </details>
 
 ## Contributing
 
-Know a good company? [Suggest it](${REPO}/issues/new?template=suggest-company.yml). It needs a \`COMPANY.md\`, at least two agents, a permissive or attribution license with a license file, and it has to pass the import test.
+Know a good company? [Suggest it](${REPO}/issues/new?template=suggest-company.yml). It needs a \`COMPANY.md\` with an English description, at least two agents, a permissive or attribution license with a license file, and it has to pass the import test.
 
 <details>
 <summary><b>Run this list locally</b></summary>

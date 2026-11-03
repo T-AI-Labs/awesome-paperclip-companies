@@ -4,7 +4,7 @@ import { dirname } from 'node:path'
 import yaml from 'js-yaml'
 
 import { levelsOf, reachedBy } from '../site/shared.js'
-import { api, blobsAt, each, frontmatter, licenseFileIn, licenseProblem, raw } from './github.mjs'
+import { api, blobsAt, each, frontmatter, isEnglish, licenseFileIn, licenseProblem, raw } from './github.mjs'
 
 const [checkPath = 'results/check.json', outPath = 'results/companies.json'] = process.argv.slice(2)
 const { checkedAt, paperclipVersion, packages } = JSON.parse(readFileSync(checkPath, 'utf8'))
@@ -88,6 +88,7 @@ const readCompany = async pack => {
   const problem = licenseProblem({ stated: text(company.license), repository: (await repositoryOf(repo))?.license?.spdx_id, proof: licenseUrl }) ?? (named ? licenseProblem({ repository: source?.license?.spdx_id, proof: licenseUrl }) : null)
 
   if (problem !== null) throw new Unlistable(problem)
+  if (!isEnglish(text(company.description) ?? '')) throw new Unlistable('description not in English')
 
   return {
     id: idOf(pack),

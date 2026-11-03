@@ -85,6 +85,19 @@ export const licenseProblem = ({ stated, repository, proof }) => {
   return null
 }
 
+const ENGLISH_WORDS = /\b(the|and|of|for|with|that|from|to|an?|in|on|your|by|through|into|company|agents?|team)\b/gi
+const OTHER_WORDS = /\b(und|der|die|das|mit|für|von|ein|eine|para|com|uma|um|de|da|do|em|que|el|los|las|y|et|le|la|les|pour|des|une|ao|na|no|sob|por)\b/gi
+
+/// A rough test that keeps out other scripts and descriptions built from another language's small words; a short text with neither counts as English.
+export const isEnglish = text => {
+  const letters = text.match(/\p{L}/gu) ?? []
+  const latin = letters.filter(letter => /\p{Script=Latin}/u.test(letter)).length
+
+  if (letters.length > 0 && latin / letters.length < 0.9) return false
+
+  return (text.match(OTHER_WORDS) ?? []).length <= (text.match(ENGLISH_WORDS) ?? []).length
+}
+
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
 
 /// Every package this list knows of: the catalog at its newest commit, and what the search found at the commit it was found at.

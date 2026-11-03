@@ -456,12 +456,6 @@
     "category": "business"
   },
   {
-    "repo": "P-Chanyeop/paper-clip--",
-    "path": "companies/softcat",
-    "commit": "d450c4022c179ceaa2ab6e2c1387ac6e4fc4254a",
-    "category": "business"
-  },
-  {
     "repo": "papersflow-ai/papersflow-company",
     "path": "papersflow",
     "commit": "499202e60b47b8842c78472d22947f3368df1f6e",
@@ -478,54 +472,6 @@
     "path": "paperclip-forge",
     "commit": "3ffcb0430b6caf0f339fd685e29ae55819a949cb",
     "category": "business"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "operacao-de-conhecimento",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "business"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "produto-e-design",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "software"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "fabrica-de-testes",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "software"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "software-house",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "software"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "engenharia-de-dados",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "software"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "plataforma-e-operacao",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "software"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "documentacao-e-suporte",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "software"
-  },
-  {
-    "repo": "rclr-labs/empresas-de-agentes",
-    "path": "seguranca-ofensiva",
-    "commit": "c8f6447ec70a3b3b450b03ee875bc343f1f2b699",
-    "category": "security"
   },
   {
     "repo": "rolandtritsch/pcc-aoc-solver-2025-python",
@@ -585,12 +531,6 @@
     "repo": "VishnuByrraju/stackryze-paperclip",
     "path": ".",
     "commit": "9bf445ef1fc58a9091e30942ae9b3109dc86b83f",
-    "category": "software"
-  },
-  {
-    "repo": "xiaoquqi/mypaperclip",
-    "path": "dev-comapny",
-    "commit": "ce9ca14d9915ffc5394c329cf39396794debfe2d",
     "category": "software"
   }
 ]

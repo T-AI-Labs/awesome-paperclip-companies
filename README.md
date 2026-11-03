@@ -5,14 +5,14 @@
 # Awesome Paperclip Companies
 
 **Start an AI company with one command.**<br>
-113 ready-made companies for [Paperclip](https://github.com/paperclipai/paperclip), compared side by side and import-tested every week.
+103 ready-made companies for [Paperclip](https://github.com/paperclipai/paperclip), compared side by side and import-tested every week.
 
-[![Companies](https://img.shields.io/badge/companies-113-0f766e)](https://t-ai-labs.github.io/awesome-paperclip-companies/)
+[![Companies](https://img.shields.io/badge/companies-103-0f766e)](https://t-ai-labs.github.io/awesome-paperclip-companies/)
 [![Import-tested weekly](https://img.shields.io/badge/import--tested-weekly-0f766e)](#how-every-company-is-tested)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/T-AI-Labs/awesome-paperclip-companies?style=flat&color=0f766e)](https://github.com/T-AI-Labs/awesome-paperclip-companies/stargazers)
 
-### [Browse all 113 companies →](https://t-ai-labs.github.io/awesome-paperclip-companies/)
+### [Browse all 103 companies →](https://t-ai-labs.github.io/awesome-paperclip-companies/)
 
 <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#start-here">Start here</a> &nbsp;·&nbsp; <a href="#all-companies">All companies</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a> &nbsp;·&nbsp; <a href="https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml">Suggest a company</a>
 
@@ -94,7 +94,7 @@ npx companies.sh add paperclipai/companies/agency-agents
 
 ## All companies
 
-<p><a href="#software">💻 Software <sup>44</sup></a> &nbsp;·&nbsp; <a href="#security">🔒 Security <sup>5</sup></a> &nbsp;·&nbsp; <a href="#research">🔬 Research <sup>9</sup></a> &nbsp;·&nbsp; <a href="#creative">🎨 Creative <sup>14</sup></a> &nbsp;·&nbsp; <a href="#business">💼 Business <sup>41</sup></a></p>
+<p><a href="#software">💻 Software <sup>37</sup></a> &nbsp;·&nbsp; <a href="#security">🔒 Security <sup>4</sup></a> &nbsp;·&nbsp; <a href="#research">🔬 Research <sup>9</sup></a> &nbsp;·&nbsp; <a href="#creative">🎨 Creative <sup>14</sup></a> &nbsp;·&nbsp; <a href="#business">💼 Business <sup>39</sup></a></p>
 
 Sorted by stars. Each name opens a page with the full org chart, goals, teams, skills and the import command.
 
@@ -113,7 +113,7 @@ Engineering teams that plan, build, review and ship.
 | [**RedOak Review**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/redoak-review/) | A boutique code quality, design, and security review agency powered by pragmatic… | 5 | 6 | 1 | 3.9K |
 
 <details>
-<summary><b>Show 39 more</b></summary>
+<summary><b>Show 32 more</b></summary>
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -141,16 +141,9 @@ Engineering teams that plan, build, review and ship.
 | [**Startup MVP Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/lucassantana-dev-startup-mvp/) | A startup-focused company template optimized for rapid MVP shipping, customer discovery… | 4 | 4 | – | 1 |
 | [**AoC Solver 2025**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rolandtritsch-pcc-aoc-solver-2025-scala/) | Advent of Code 2025 Scala 3 solver squad with CTO-controlled part-by-part progress and… | 7 | 7 | – | – |
 | [**AoC Solver 2025 Python**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rolandtritsch-pcc-aoc-solver-2025-python/) | Advent of Code 2025 Python solver squad with CTO-controlled part-by-part progress and… | 7 | 7 | – | – |
-| [**Casa de Software**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-software-house/) | Organograma de uma casa de software governada por agentes — coordenação, desenho técnico… | 9 | 8 | 1 | – |
-| [**Dev Company**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/xiaoquqi-dev-comapny/) | 面向软件产品研发的中文公司流程，覆盖 CEO 决策、CTO 设计、PM 原型、开发实现、挑战审查与 QA 验证。 | 6 | 11 | 1 | – |
-| [**Documentação e Suporte**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-documentacao-e-suporte/) | Organograma de documentação de produto e suporte técnico — referência que acompanha o… | 3 | 3 | – | – |
-| [**Engenharia de Dados**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-engenharia-de-dados/) | Organograma de dado — contrato, modelagem, pipeline, qualidade contínua e análise, com… | 5 | 3 | – | – |
-| [**Fábrica de Testes**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-fabrica-de-testes/) | Operação de teste governada por agentes — gerente de teste, especialistas por tipo… | 9 | 4 | 1 | – |
 | [**MCM Forge**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/golfballnut-mcm-forge/) | Reusable AI company template — CEO takes a PRD, hires domain specialists, and ships… | 19 | 12 | – | – |
 | [**PaperclipAI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/boosey-gclip/) | PaperclipAI company package combining gstack engineering rigor with company-level… | 13 | 37 | – | – |
-| [**Plataforma e Operação**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-plataforma-e-operacao/) | Organograma de plataforma, entrega e confiabilidade — infraestrutura declarada, mudança… | 4 | 3 | – | – |
 | [**Product Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/pierrecorbay-product-studio/) | Lean engineering company powered by gstack workflow skills - distinct cognitive modes for… | 7 | 25 | 1 | – |
-| [**Produto e Design**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-produto-e-design/) | Organograma de descoberta e desenho de produto — problema antes de solução, usuário real… | 3 | 3 | – | – |
 | [**RetroStudio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/slbailey-retro-studio/) | AI broadcast operations company for RetroVue — simulated linear TV network design and… | 25 | 37 | 6 | – |
 | [**Solo CTO Workspace**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/tretail-company/) | One developer supervising Claude Code agents with a human plan-approval gate before any… | 4 | – | – | – |
 | [**Stackryze**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/vishnubyrraju-stackryze-paperclip/) | Open, free, reliable infrastructure for 13,000+ developers across 110+ countries… | 18 | 10 | 5 | – |
@@ -173,7 +166,6 @@ Audits, reverse engineering and secure development.
 | [**Bulwark Security**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-bulwark-security/) | A defensive security audit and advisory firm that scopes authorized assessments, models… | 6 | 3 | 2 | 2 |
 | [**Citadel Audit Group**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-citadel-audit/) | A deep-audit security verification firm. Four practice teams — smart contracts… | 14 | 15 | 4 | 2 |
 | [**Sentinel Review Board**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-sentinel-review-board/) | An independent code-review firm that examines submitted changes for security… | 5 | 3 | 1 | 2 |
-| [**Segurança Ofensiva**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-seguranca-ofensiva/) | Organograma de avaliação de segurança sob autorização escrita — modelo de ameaça, teste… | 5 | 3 | – | – |
 
 <a id="research"></a>
 
@@ -211,7 +203,7 @@ Games, media and creative production.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Donchitos Game Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning… | 49 | 37 | 7 | 34.4K |
+| [**Donchitos Game Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning… | 49 | 37 | 7 | 34.5K |
 | [**MiniMax Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/minimax-studio/) | Full-service digital studio that builds apps, creates visual effects, and produces… | 5 | 10 | – | 13.8K |
 | [**TÂCHES Creative**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/taches-creative/) | A creative strategy and meta-skills agency specializing in thinking frameworks, research… | 6 | 35 | 2 | 2K |
 | [**Slope Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/dasein108-company/) | Organization-mode Slope Studio growth company for unlocking YouTube monetization. | 8 | – | – | 3 |
@@ -251,7 +243,7 @@ Product, consulting, finance and whole agencies.
 | [**Solo Pack**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/l1l1thly-solo-pack/) | The minimum viable PetAgent — one coordinator, one executor, one psychologist sidecar. | 3 | – | – | 11 |
 
 <details>
-<summary><b>Show 36 more</b></summary>
+<summary><b>Show 34 more</b></summary>
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -286,11 +278,9 @@ Product, consulting, finance and whole agencies.
 | [**Figurio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/cellarwood-figurio/) | Czech direct-to-consumer e-commerce company for full-color 3D-printed figurines… | 9 | 113 | – | – |
 | [**Legal & Contracts**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/stubbi-legal-and-contracts/) | 8-agent legal company — a CEO who handles intake, coordination, and escalation, plus 7… | 8 | 20 | 3 | – |
 | [**Malta Relocation & Property Advisory**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/jkentjnr-relocation/) | A boutique advisory firm that researches the Malta residential property market and… | 15 | 12 | – | – |
-| [**Operação de Conhecimento**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/rclr-labs-operacao-de-conhecimento/) | Organograma para operação de pesquisa, redação e triagem governada por agentes — os… | 4 | 3 | – | – |
 | [**Paperclip Forge**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/pierrecorbay-paperclip-forge/) | Paperclip-native company that designs, audits, builds, and upgrades agent companies with… | 7 | – | – | – |
 | [**Paperclip Governance**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/cffrank-paperclip-governance/) | AI-powered C-suite governance for Paperclip companies. Provides Chief of Staff, CFO, and… | 14 | 11 | – | – |
 | [**Product Compass Consulting V2**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/okokkoko4414-product-compass-consulting-v2/) | Full-service AI product management consultancy with 69 specialized skills (65 PM + 4… | 48 | 69 | 8 | – |
-| [**소프트캣**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/p-chanyeop-softcat/) | 사내 개발 업무를 자동화하는 AI 에이전트 회사. 코드 리뷰, 이슈 분류, 주간 보고를 한국어로 처리한다. | 4 | 1 | – | – |
 
 </details>
 
@@ -299,11 +289,11 @@ Product, consulting, finance and whole agencies.
 
 ## How every company is tested
 
-1. **Found.** A GitHub search finds every `COMPANY.md` of the Agent Companies format. Only packages with a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not.
+1. **Found.** A GitHub search finds every `COMPANY.md` of the Agent Companies format. Only packages with an English description, a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not.
 2. **Tested.** Every week, CI imports each package as a dry run into a throwaway Paperclip. Last run: 2026-11-03 on Paperclip 2026.1023.0.
 3. **Dropped.** A package that fails after one retry leaves the list until it passes again.
 
-Of the 113 companies, 16 come from the Paperclip catalog and 97 from the community.
+Of the 103 companies, 16 come from the Paperclip catalog and 87 from the community.
 
 > [!IMPORTANT]
 > A dry run shows that Paperclip accepts a package, not that its agents do good work. It is not a security audit, and community packages are not reviewed by hand. Agents act with whatever access you give them, so read a package before you import it.
@@ -331,12 +321,12 @@ This list doesn't measure that. Agents use the AI provider you connect, so costs
 <details>
 <summary><b>Why is a company I know missing?</b></summary>
 <br>
-It may have no license file, a license that restricts use (non-commercial, copyleft, source-available), be a copy of a catalog company, have fewer than two agents, or have failed the import test. <a href="https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml">Suggest it</a> and we'll take a look.
+It may have no English description, no license file, a license that restricts use (non-commercial, copyleft, source-available), be a copy of a catalog company, have fewer than two agents, or have failed the import test. <a href="https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml">Suggest it</a> and we'll take a look.
 </details>
 
 ## Contributing
 
-Know a good company? [Suggest it](https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml). It needs a `COMPANY.md`, at least two agents, a permissive or attribution license with a license file, and it has to pass the import test.
+Know a good company? [Suggest it](https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml). It needs a `COMPANY.md` with an English description, at least two agents, a permissive or attribution license with a license file, and it has to pass the import test.
 
 <details>
 <summary><b>Run this list locally</b></summary>

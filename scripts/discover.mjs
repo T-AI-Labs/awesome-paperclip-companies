@@ -3,7 +3,7 @@ import { dirname } from 'node:path'
 
 import yaml from 'js-yaml'
 
-import { api, blobsAt, each, frontmatter, licenseFileIn, licenseProblem, raw } from './github.mjs'
+import { api, blobsAt, each, frontmatter, isEnglish, licenseFileIn, licenseProblem, raw } from './github.mjs'
 
 const [reportPath = 'results/discovered.json'] = process.argv.slice(2)
 const FOUND = 'data/found.json'
@@ -95,6 +95,7 @@ const judge = async ({ repo, path }) => {
   const problem = licenseProblem({ stated, repository: repository.license?.spdx_id, proof: licenseFileIn(blobs.map(blob => blob.path), path) })
 
   if (name === '' || description === '') return { repo, path, rejected: 'no name or description' }
+  if (!isEnglish(description)) return { repo, path, rejected: 'description not in English' }
   if (catalogSlugs.has(slug)) return { repo, path, rejected: 'copy of a catalog company' }
   if (problem !== null) return { repo, path, rejected: problem }
 

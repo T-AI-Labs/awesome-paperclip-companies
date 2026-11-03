@@ -6,7 +6,7 @@ body:
     id: package
     attributes:
       label: Link to the package
-      description: The folder on GitHub that holds its COMPANY.md.
+      description: The folder on GitHub that holds its COMPANY.md. Its description has to be in English.
       placeholder: https://github.com/owner/repo/tree/main/my-company
     validations:
       required: true
