@@ -1,4 +1,4 @@
-import { compact, miniOrg } from './shared.js'
+import { compact } from './shared.js'
 import { setupTheme } from './theme.js'
 
 const SIZES = {
@@ -25,13 +25,6 @@ const el = (tag, props = {}, ...children) => {
   node.append(...children.flat().filter(child => child !== null && child !== undefined))
 
   return node
-}
-
-const markup = html => {
-  const holder = document.createElement('span')
-  holder.innerHTML = html
-
-  return holder.firstElementChild
 }
 
 const DAY = 24 * 60 * 60 * 1000
@@ -62,7 +55,7 @@ const COLUMNS = [
     label: 'Company',
     value: company => company.name.toLowerCase(),
     cell: company => [
-      markup(miniOrg(company.agents)),
+      el('img', { class: 'avatar', src: company.avatar, width: '40', height: '40', alt: '', loading: 'lazy' }),
       el('div', { class: 'who' },
         el('a', { class: 'open', href: `companies/${company.id}/` }, company.name),
         el('p', {}, company.description),

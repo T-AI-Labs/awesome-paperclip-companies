@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import sharp from 'sharp'
 
-import { miniOrg } from '../site/shared.js'
+import { levelsOf, orgOf } from '../site/shared.js'
 
 const WIDTH = 1200
 const HEIGHT = 630
@@ -11,11 +11,36 @@ const SHAPES = ['gstack', 'trail-of-bits-security', 'donchitos-game-studio']
 const [companiesPath] = process.argv.slice(2)
 const { companies } = JSON.parse(readFileSync(companiesPath, 'utf8'))
 
-const shapes = SHAPES.map((id, index) => {
-  const company = companies.find(one => one.id === id)
-  const inner = miniOrg(company.agents, 340, 190).replace('<svg class="mini"', `<svg x="${64 + index * 366}" y="390" color="#2dd4bf"`)
+const orgShape = (agents, x, y, width, height) => {
+  const pad = 3
+  const levels = Math.max(levelsOf(agents), 1)
+  const placed = []
+  let leaves = 0
 
-  return `<rect x="${64 + index * 366 - 12}" y="378" width="364" height="214" rx="14" fill="#1a1c1a"/>${inner}`
+  const place = (node, depth) => {
+    const xs = node.reports.map(report => place(report, depth + 1))
+    const at = xs.length > 0 ? (xs[0] + xs.at(-1)) / 2 : leaves++
+
+    placed.push({ at, depth, xs })
+
+    return at
+  }
+
+  orgOf(agents).forEach(root => place(root, 0))
+
+  const atX = value => (leaves > 1 ? pad + (value / (leaves - 1)) * (width - 2 * pad) : width / 2)
+  const atY = depth => (levels > 1 ? pad + (depth / (levels - 1)) * (height - 2 * pad) : height / 2)
+  const lines = placed.flatMap(({ at, depth, xs }) => xs.map(child => `M${atX(at)} ${atY(depth)}L${atX(child)} ${atY(depth + 1)}`)).join('')
+  const dots = placed.map(({ at, depth }) => `M${atX(at)} ${atY(depth)}h0`).join('')
+
+  return `<svg x="${x}" y="${y}" width="${width}" height="${height}"><path d="${lines}" fill="none" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="0.8"/><path d="${dots}" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/></svg>`
+}
+
+const shapes = SHAPES.map((id, index) => {
+  const { agents } = companies.find(one => one.id === id)
+  const left = 64 + index * 366
+
+  return `<rect x="${left - 12}" y="378" width="364" height="214" rx="14" fill="#1a1c1a"/>${orgShape(agents, left, 390, 340, 190)}`
 }).join('')
 
 const image = `<svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2000/svg">

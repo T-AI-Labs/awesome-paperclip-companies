@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
 import { compact, installOf, orgOf, packageUrl, reportsBelow } from '../site/shared.js'
 
@@ -97,7 +97,7 @@ const companyPage = company => {
     <div class="company-layout">
       <div class="panel">
         <div>
-          <h1>${esc(company.name)}</h1>
+          <div class="title"><img class="avatar" src="../../${esc(company.avatar)}" width="48" height="48" alt=""><h1>${esc(company.name)}</h1></div>
           <p class="lead">${esc(company.description)}</p>
           <div class="byline">
             ${company.authors.length > 0 ? `<span>by ${esc(company.authors.join(', '))}</span>` : ''}
@@ -147,7 +147,7 @@ const companyPage = company => {
     </div>
     ${related.length === 0 ? '' : `<section class="related"><h2>More in ${esc(category)}</h2><ul>${related.map(one => `<li><a href="../${one.id}/"><strong>${esc(one.name)}</strong><span>${plural(one.agents.length, 'agent')}, ${plural(one.skills.length, 'skill')}</span></a></li>`).join('')}</ul></section>`}
   </main>
-  <footer class="bottom"><p>An independent list, not affiliated with Paperclip. Company packages belong to their authors.</p></footer>
+  <footer class="bottom"><p>An independent list, not affiliated with Paperclip. Company packages belong to their authors. The icon is the GitHub avatar of the source project's owner.</p></footer>
   <script src="../../company.js" type="module"></script>
 </body>
 </html>
@@ -157,6 +157,7 @@ const companyPage = company => {
 rmSync(out, { recursive: true, force: true })
 mkdirSync(join(out, 'data'), { recursive: true })
 cpSync('site', out, { recursive: true })
+cpSync(join(dirname(companiesPath), 'avatars'), join(out, 'avatars'), { recursive: true })
 cpSync(companiesPath, join(out, 'data/companies.json'))
 cpSync('data/categories.json', join(out, 'data/categories.json'))
 

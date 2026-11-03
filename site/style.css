@@ -188,7 +188,7 @@ td:last-child { padding-right: 16px; }
 
 .cell-name > * { vertical-align: middle; }
 .cell-name { display: flex; align-items: center; gap: 14px; }
-.mini { flex: none; color: var(--accent); }
+.avatar { flex: none; background: var(--sunken); border: 1px solid var(--line); border-radius: 10px; object-fit: cover; }
 .who { min-width: 0; }
 .who p { display: -webkit-box; margin: 2px 0 0; max-width: 62ch; overflow: hidden; color: var(--muted); font-size: 13.5px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 
@@ -225,7 +225,8 @@ td.empty button { margin-top: 12px; min-height: 40px; padding: 0 16px; backgroun
 .panel, .chart { display: flex; flex-direction: column; gap: 18px; padding: 22px 24px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; min-width: 0; }
 .panel h1 { margin: 0; font-size: clamp(25px, 2.8vw, 34px); line-height: 1.15; letter-spacing: -0.024em; text-wrap: balance; }
 .panel h2, .chart h2 { margin: 0 0 8px; font-size: 13px; font-weight: 620; color: var(--muted); }
-.lead { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.title { display: flex; align-items: center; gap: 14px; }
+.lead { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
 .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
 
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
