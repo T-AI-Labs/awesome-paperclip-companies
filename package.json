@@ -1,0 +1,17 @@
+{
+  "name": "awesome-paperclip-companies",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs results/companies.json",
+    "assemble": "node scripts/assemble.mjs results/companies.json public",
+    "readme": "node scripts/readme.mjs results/companies.json",
+    "og": "node scripts/og.mjs results/companies.json"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

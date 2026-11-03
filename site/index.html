@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awesome Paperclip Companies: Compare Ready-Made AI Companies</title>
+  <meta name="description" content="Compare ready-made AI companies for Paperclip by agents, skills, teams and levels, see each org chart and import the one you like with one command.">
+  <link rel="canonical" href="https://t-ai-labs.github.io/awesome-paperclip-companies/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Awesome Paperclip Companies">
+  <meta property="og:description" content="Compare ready-made AI companies by agents, skills, teams and levels, and see each org chart.">
+  <meta property="og:url" content="https://t-ai-labs.github.io/awesome-paperclip-companies/">
+  <meta property="og:image" content="https://t-ai-labs.github.io/awesome-paperclip-companies/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#list">Skip to the companies</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Awesome Paperclip Companies, home">
+      <img src="favicon.svg" width="26" height="26" alt="">
+      <span>Awesome Paperclip Companies</span>
+    </a>
+    <nav class="top-links" aria-label="Main">
+      <a href="#how">How it's built</a>
+      <a href="https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?title=Suggest%20a%20company%3A%20">Suggest a company</a>
+      <a href="https://github.com/T-AI-Labs/awesome-paperclip-companies">GitHub</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2v14a7 7 0 0 0 0-14Z" fill="currentColor" fill-rule="evenodd"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Awesome Paperclip Companies</h1>
+      <p>Compare ready-made AI companies for <a href="https://github.com/paperclipai/paperclip">Paperclip</a> by agents, skills, teams and levels, then import the one you like with one command. <span id="checked"></span></p>
+    </section>
+
+    <section class="browse" aria-label="Find a company">
+      <div class="controls">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search companies, agents and skills" aria-label="Search companies, agents and skills" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <label class="toggle"><input type="checkbox" id="with-teams"><span>With teams</span></label>
+        <label class="pick">
+          <span>Size</span>
+          <select id="size">
+            <option value="all">Any size</option>
+            <option value="small">Up to 10 agents</option>
+            <option value="medium">11 to 50 agents</option>
+            <option value="large">Over 50 agents</option>
+          </select>
+        </label>
+        <label class="pick sort-small">
+          <span>Sort</span>
+          <select id="sort"></select>
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Browse by category"></div>
+    </section>
+
+    <p class="count" id="count" role="status"></p>
+    <div class="table-frame" id="list">
+      <table>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <section class="how" id="how">
+      <h2>How it's built</h2>
+      <ol class="steps">
+        <li><strong>Read from the package</strong>Every week, CI reads each company package from its repository: <code>COMPANY.md</code>, its agents, teams and skills.</li>
+        <li><strong>Counted, not judged</strong>Agents, skills and teams are the package's own files, and levels are the longest reporting line in its org chart.</li>
+        <li><strong>Broken packages drop out</strong>A package without agents or with unreadable metadata leaves the list until it is fixed.</li>
+      </ol>
+      <p class="limits"><strong>What this does not prove.</strong> We count these companies, we do not run them, so nothing here says how well one works or what it costs to run. It is not a security audit. Source stars and update dates belong to the project a company was generated from, not to the company: several companies can share one project, and a package can be older than its project. Agents act with whatever access you give them, so read a package before you import it.</p>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <nav class="all-companies" aria-label="All companies"><h2>All companies</h2><ul><!--all-companies--></ul></nav>
+    <p>An independent list, not affiliated with Paperclip. Company packages belong to their authors; each company's page links its source and license. <a href="https://github.com/T-AI-Labs/PaperclipDesk">PaperclipDesk</a>, a Windows app for Paperclip, is made by the maintainers of this list.</p>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

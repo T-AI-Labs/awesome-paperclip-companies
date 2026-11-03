@@ -1,0 +1,8 @@
+[
+  { "id": "all", "label": "All" },
+  { "id": "software", "label": "💻 Software", "description": "engineering teams that plan, build, review and ship" },
+  { "id": "security", "label": "🔒 Security", "description": "audits, reverse engineering and secure development" },
+  { "id": "research", "label": "🔬 Research", "description": "science, intelligence digests and research labs" },
+  { "id": "creative", "label": "🎨 Creative", "description": "games, media and creative production" },
+  { "id": "business", "label": "💼 Business", "description": "product, consulting, finance and whole agencies" }
+]
