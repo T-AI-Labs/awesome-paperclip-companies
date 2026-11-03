@@ -9,6 +9,9 @@
   --on-accent: #ffffff;
   --accent-soft: #d9f0ec;
   --accent-ink: #0b5e58;
+  --initials-bg: 90%;
+  --initials-ink: 26%;
+  --initials-line: 80%;
   --radius: 14px;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
@@ -26,6 +29,9 @@
     --on-accent: #06241f;
     --accent-soft: #123a35;
     --accent-ink: #7be9da;
+    --initials-bg: 20%;
+    --initials-ink: 84%;
+    --initials-line: 30%;
     color-scheme: dark;
   }
 }
@@ -41,6 +47,9 @@
   --on-accent: #06241f;
   --accent-soft: #123a35;
   --accent-ink: #7be9da;
+  --initials-bg: 20%;
+  --initials-ink: 84%;
+  --initials-line: 30%;
   color-scheme: dark;
 }
 
@@ -189,6 +198,8 @@ td:last-child { padding-right: 16px; }
 .cell-name > * { vertical-align: middle; }
 .cell-name { display: flex; align-items: center; gap: 14px; }
 .avatar { flex: none; background: var(--sunken); border: 1px solid var(--line); border-radius: 10px; object-fit: cover; }
+.initials { display: grid; place-items: center; width: 40px; height: 40px; background: hsl(var(--hue) 50% var(--initials-bg)); border-color: hsl(var(--hue) 40% var(--initials-line)); color: hsl(var(--hue) 55% var(--initials-ink)); font-size: 14px; font-weight: 650; letter-spacing: 0.02em; }
+.title .initials { width: 48px; height: 48px; font-size: 17px; }
 .who { min-width: 0; }
 .who p { display: -webkit-box; margin: 2px 0 0; max-width: 62ch; overflow: hidden; color: var(--muted); font-size: 13.5px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 

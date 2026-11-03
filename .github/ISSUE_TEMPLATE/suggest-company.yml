@@ -1,0 +1,19 @@
+name: Suggest a company
+description: Add a company package to the list.
+title: "Suggest a company: "
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Link to the package
+      description: The folder on GitHub that holds its COMPANY.md.
+      placeholder: https://github.com/owner/repo/tree/main/my-company
+    validations:
+      required: true
+  - type: checkboxes
+    id: avatar
+    attributes:
+      label: Your avatar (optional)
+      description: Without this the list shows the company's initials. Leave it empty if you are not the owner of the repository.
+      options:
+        - label: I own this repository, and the list may show my GitHub avatar next to this company. I can withdraw this at any time by opening an issue, and the avatar goes with the next publish.

@@ -1,7 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-import { compact, installOf, orgOf, packageUrl, reportsBelow } from '../site/shared.js'
+import { compact, hueOf, initialsOf, installOf, orgOf, packageUrl, reportsBelow } from '../site/shared.js'
 
 const SITE = 'https://t-ai-labs.github.io/awesome-paperclip-companies/'
 const NAME = 'Awesome Paperclip Companies'
@@ -97,7 +97,7 @@ const companyPage = company => {
     <div class="company-layout">
       <div class="panel">
         <div>
-          <div class="title"><img class="avatar" src="../../${esc(company.avatar)}" width="48" height="48" alt=""><h1>${esc(company.name)}</h1></div>
+          <div class="title">${company.avatar ? `<img class="avatar" src="../../${esc(company.avatar)}" width="48" height="48" alt="">` : `<span class="avatar initials" style="--hue:${hueOf(company.name)}" aria-hidden="true">${esc(initialsOf(company.name))}</span>`}<h1>${esc(company.name)}</h1></div>
           <p class="lead">${esc(company.description)}</p>
           <div class="byline">
             ${company.authors.length > 0 ? `<span>by ${esc(company.authors.join(', '))}</span>` : ''}
@@ -147,7 +147,7 @@ const companyPage = company => {
     </div>
     ${related.length === 0 ? '' : `<section class="related"><h2>More in ${esc(category)}</h2><ul>${related.map(one => `<li><a href="../${one.id}/"><strong>${esc(one.name)}</strong><span>${plural(one.agents.length, 'agent')}, ${plural(one.skills.length, 'skill')}</span></a></li>`).join('')}</ul></section>`}
   </main>
-  <footer class="bottom"><p>An independent list, not affiliated with Paperclip. Company packages belong to their authors. The icon is the GitHub avatar of the source project's owner.</p></footer>
+  <footer class="bottom"><p>An independent list, not affiliated with Paperclip. Company packages belong to their authors.</p></footer>
   <script src="../../company.js" type="module"></script>
 </body>
 </html>

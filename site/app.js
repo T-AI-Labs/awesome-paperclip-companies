@@ -1,4 +1,4 @@
-import { compact } from './shared.js'
+import { compact, hueOf, initialsOf } from './shared.js'
 import { setupTheme } from './theme.js'
 
 const SIZES = {
@@ -55,7 +55,9 @@ const COLUMNS = [
     label: 'Company',
     value: company => company.name.toLowerCase(),
     cell: company => [
-      el('img', { class: 'avatar', src: company.avatar, width: '40', height: '40', alt: '', loading: 'lazy' }),
+      company.avatar
+        ? el('img', { class: 'avatar', src: company.avatar, width: '40', height: '40', alt: '', loading: 'lazy' })
+        : el('span', { class: 'avatar initials', style: `--hue:${hueOf(company.name)}`, 'aria-hidden': 'true' }, initialsOf(company.name)),
       el('div', { class: 'who' },
         el('a', { class: 'open', href: `companies/${company.id}/` }, company.name),
         el('p', {}, company.description),

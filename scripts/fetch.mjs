@@ -173,12 +173,13 @@ const avatarOf = owner => {
   return avatars.get(owner)
 }
 
-// The source project's owner comes first; the owner of the repository holding the package exists for certain.
-for (const company of companies) {
-  const host = company.repo.split('/')[0]
-  company.avatar = (company.source && await avatarOf(company.source.repo.split('/')[0])) ?? await avatarOf(host)
+// An avatar can show a person, so it appears only with the owner's consent, recorded in this file; everyone else gets initials.
+const consented = new Set(JSON.parse(readFileSync('data/avatar-consent.json', 'utf8')).map(one => one.owner.toLowerCase()))
 
-  if (company.avatar === null) throw new Error(`${host}: no avatar on GitHub.`)
+for (const company of companies) {
+  const owner = [company.source?.repo, company.repo].filter(Boolean).map(repo => repo.split('/')[0]).find(one => consented.has(one.toLowerCase()))
+
+  company.avatar = owner === undefined ? null : await avatarOf(owner)
 }
 
 const ids = companies.map(company => company.id)

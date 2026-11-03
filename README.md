@@ -47,7 +47,7 @@ Games, media and creative production.
 
 | Company | What it is | Agents | Skills | Teams | Levels | Source ★ | Source updated |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Donchitos Game Studio](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning creative direction, engineering, design, art, audio, narrative, QA, and production | 49 | 37 | 7 | 5 | [34.3K](https://github.com/Donchitos/Claude-Code-Game-Studios) | 2026-10-19 |
+| [Donchitos Game Studio](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning creative direction, engineering, design, art, audio, narrative, QA, and production | 49 | 37 | 7 | 5 | [34.4K](https://github.com/Donchitos/Claude-Code-Game-Studios) | 2026-10-19 |
 | [MiniMax Studio](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/minimax-studio/) | Full-service digital studio that builds apps, creates visual effects, and produces professional documents | 5 | 10 | – | 2 | [13.8K](https://github.com/MiniMax-AI/skills) | 2026-04-18 |
 | [TÂCHES Creative](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/taches-creative/) | A creative strategy and meta-skills agency specializing in thinking frameworks, research methodology, and AI workflow optimization | 6 | 35 | 2 | 2 | [2K](https://github.com/glittercowboy/taches-cc-resources) | 2026-04-01 |
 
@@ -82,7 +82,7 @@ We count these companies, we do not run them, so nothing here says how well one 
 
 ## Suggest a company
 
-[Open an issue](https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?title=Suggest%20a%20company%3A%20) with a link to the package. A company should:
+[Open a suggestion](https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml) with a link to the package. A company should:
 
 - be a package with a `COMPANY.md` and at least one agent
 - solve a clear problem

@@ -65,7 +65,7 @@ We count these companies, we do not run them, so nothing here says how well one 
 
 ## Suggest a company
 
-[Open an issue](${REPO}/issues/new?title=Suggest%20a%20company%3A%20) with a link to the package. A company should:
+[Open a suggestion](${REPO}/issues/new?template=suggest-company.yml) with a link to the package. A company should:
 
 - be a package with a \`COMPANY.md\` and at least one agent
 - solve a clear problem
