@@ -29,7 +29,7 @@
 
 ## Quick start
 
-**1. Start Paperclip** on your machine. It runs locally, with its own database.
+**1. Start Paperclip** on your machine. It runs locally, with its own database, and needs Node.js 24.11 or newer.
 
 ```bash
 npx paperclipai onboard --yes
