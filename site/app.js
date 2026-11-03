@@ -76,10 +76,10 @@ const COLUMNS = [
   { id: 'levels', label: 'Levels', number: true, descending: true, title: 'The longest reporting line in the org chart', value: company => company.levels, cell: company => shown(company.levels) },
   {
     id: 'stars',
-    label: 'Source ★',
+    label: 'Stars',
     number: true,
     descending: true,
-    title: 'Stars of the project a company comes from: the project it was generated from, or the repository holding it',
+    title: 'GitHub stars of the project a company comes from: the project it was generated from, or the repository holding it',
     value: company => company.source?.stars ?? -1,
     cell: company => (company.source ? el('span', { title: `${company.source.stars.toLocaleString('en')} stars on ${company.source.repo}` }, compact.format(company.source.stars)) : '–'),
   },

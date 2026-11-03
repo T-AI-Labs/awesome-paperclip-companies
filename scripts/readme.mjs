@@ -27,7 +27,7 @@ const summary = text => {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s.,;:—-]+$/, '')}…`
 }
 
-const HEADER = `| Company | What it does | Agents | Skills | Teams | ★ |
+const HEADER = `| Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |`
 
 const row = company =>
@@ -182,7 +182,7 @@ A folder of Markdown files in the open <a href="https://companies.io">Agent Comp
 <details>
 <summary><b>What do the columns mean?</b></summary>
 <br>
-<b>Agents, Skills, Teams</b> are the files in the package. <b>★</b> is the stars of the project a company comes from: for the Paperclip catalog the project it was generated from, for the community the repository holding it. Several companies can share one project. The <a href="${SITE}">site</a> also shows levels and update dates, and sorts by every column.
+<b>Agents, Skills, Teams</b> are the files in the package. <b>Stars</b> are the GitHub stars of the project a company comes from: for the Paperclip catalog the project it was generated from, for the community the repository holding it. Several companies can share one project. The <a href="${SITE}">site</a> also shows levels and update dates, and sorts by every column.
 </details>
 
 <details>
