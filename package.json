@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "fetch": "node scripts/fetch.mjs results/companies.json",
+    "discover": "node scripts/discover.mjs results/discovered.json",
+    "check": "node scripts/check.mjs results/check.json",
+    "fetch": "node scripts/fetch.mjs results/check.json results/companies.json",
     "assemble": "node scripts/assemble.mjs results/companies.json public",
     "readme": "node scripts/readme.mjs results/companies.json",
     "og": "node scripts/og.mjs results/companies.json"

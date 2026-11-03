@@ -1,4 +1,4 @@
-name: Read and publish
+name: Check and publish
 
 on:
   pull_request:
@@ -13,11 +13,12 @@ on:
 permissions: {}
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
+    # The packages are third-party files, so this job holds no secrets and a read-only token.
     permissions:
       contents: read
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +30,55 @@ jobs:
 
       - run: npm ci --omit=dev
 
-      - name: Read every company package
+      - name: Install Paperclip
+        run: npm install --global paperclipai@latest
+
+      - name: Start a throwaway Paperclip
+        env:
+          PAPERCLIP_HOME: ${{ runner.temp }}/paperclip
+        run: |
+          nohup paperclipai onboard --yes --bind loopback -d "$PAPERCLIP_HOME" > "$RUNNER_TEMP/paperclip.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:3100/api/health > /dev/null; then exit 0; fi
+            sleep 5
+          done
+          cat "$RUNNER_TEMP/paperclip.log"
+          exit 1
+
+      - name: Import every package as a dry run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PAPERCLIP_HOME: ${{ runner.temp }}/paperclip
+        run: npm run check
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check
+          path: results/check.json
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: check
+          path: results
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci --omit=dev
+
+      - name: Read the packages that passed
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run fetch

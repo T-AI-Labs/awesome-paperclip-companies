@@ -9,7 +9,8 @@ const REPO = 'https://github.com/T-AI-Labs/awesome-paperclip-companies'
 
 const [companiesPath, out = 'public'] = process.argv.slice(2)
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
-const { companies } = readJson(companiesPath)
+const { companies: unsorted, checkedAt, paperclipVersion } = readJson(companiesPath)
+const companies = unsorted.toSorted((a, b) => (b.source?.stars ?? -1) - (a.source?.stars ?? -1))
 const categories = readJson('data/categories.json')
 
 const esc = text =>
@@ -38,8 +39,8 @@ const orgChart = company => {
 }
 
 const licenseLines = company => [
-  company.license ? `${esc(company.license)} in its COMPANY.md` : null,
-  company.source?.license ? `source project under ${esc(company.source.license)}` : null,
+  company.licenseUrl ? `<a href="${esc(company.licenseUrl)}" rel="noopener">${esc(company.license)}</a>` : esc(company.license),
+  company.source && company.source.repo !== company.repo && company.source.license ? `source project under ${esc(company.source.license)}` : null,
 ].filter(Boolean).join(', ')
 
 const companyPage = company => {
@@ -121,12 +122,16 @@ const companyPage = company => {
           ${company.inputs.some(input => input.required) && company.inputs.some(input => !input.required) ? '<p class="note">Highlighted ones are required, the others optional.</p>' : ''}
         </section>`}
         <section>
+          <h2>Import test</h2>
+          <p class="plain">${CHECK} Imports as a dry run on Paperclip ${esc(paperclipVersion)}, checked ${longDate(checkedAt)}${company.checkWarnings > 0 ? `, with ${plural(company.checkWarnings, 'warning')}` : ''}. <span class="quiet">${company.community ? 'Found on GitHub, not reviewed by hand. ' : ''}Not a security audit.</span></p>
+        </section>
+        <section>
           <div class="section-head"><h2>Import</h2><button class="copy" type="button" data-copy="${esc(installOf(company))}">Copy</button></div>
           <pre class="install">${esc(installOf(company))}</pre>
         </section>
         <div class="links">
           <a href="${packageUrl(company)}" rel="noopener">Package</a>
-          ${company.source ? `<a href="https://github.com/${company.source.repo}" rel="noopener">Source project (★ ${compact.format(company.source.stars)})</a>` : ''}
+          ${company.source ? `<a href="https://github.com/${company.source.repo}" rel="noopener">${company.source.repo === company.repo ? 'Repository' : 'Source project'} (★ ${compact.format(company.source.stars)})</a>` : ''}
           ${licenseLines(company) ? `<span>License: ${licenseLines(company)}</span>` : ''}
         </div>
       </div>
@@ -147,7 +152,7 @@ const companyPage = company => {
     </div>
     ${related.length === 0 ? '' : `<section class="related"><h2>More in ${esc(category)}</h2><ul>${related.map(one => `<li><a href="../${one.id}/"><strong>${esc(one.name)}</strong><span>${plural(one.agents.length, 'agent')}, ${plural(one.skills.length, 'skill')}</span></a></li>`).join('')}</ul></section>`}
   </main>
-  <footer class="bottom"><p>An independent list, not affiliated with Paperclip. Company packages belong to their authors.</p></footer>
+  <footer class="bottom"><p>An independent list, not affiliated with Paperclip. This page shows names and texts from the package, which belong to its authors and stay under the license above. <a href="../../privacy/">Privacy policy</a></p></footer>
   <script src="../../company.js" type="module"></script>
 </body>
 </html>
@@ -177,7 +182,7 @@ writeFileSync(
 
 writeFileSync(
   join(out, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, ...companies.map(company => `${SITE}companies/${company.id}/`)].map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, `${SITE}privacy/`, ...companies.map(company => `${SITE}companies/${company.id}/`)].map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`,
 )
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`)
 console.log(`${companies.length} company pages`)

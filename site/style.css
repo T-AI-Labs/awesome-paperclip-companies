@@ -207,6 +207,8 @@ td:last-child { padding-right: 16px; }
 .open:focus-visible { outline: none; }
 .open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 6px; }
 
+.tag { margin-left: 8px; padding: 1px 7px; background: var(--sunken); border-radius: 6px; font-size: 11.5px; color: var(--muted); vertical-align: 1px; }
+
 .pill { display: inline-block; padding: 2px 9px; background: var(--sunken); border-radius: 999px; font-size: 12.8px; color: var(--muted); white-space: nowrap; }
 
 td.empty { padding: 56px 20px; text-align: center; color: var(--muted); }
@@ -251,6 +253,9 @@ td.empty button { margin-top: 12px; min-height: 40px; padding: 0 16px; backgroun
 .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .tags li { padding: 1px 8px; background: var(--sunken); border-radius: 7px; font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
 .tags li.needed { background: var(--accent-soft); color: var(--accent-ink); }
+.plain { margin: 0; font-size: 14.5px; }
+.plain svg { margin-right: 2px; color: var(--accent); vertical-align: -2px; }
+.quiet { color: var(--muted); }
 .note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 
 .install { margin: 0; padding: 11px 12px; background: var(--sunken); border-radius: 10px; font-family: var(--mono); font-size: 12.8px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -317,6 +322,7 @@ details[open] > summary.agent::before { rotate: 90deg; }
   .search { flex-basis: 100%; }
   .search kbd { display: none; }
   .toggle, .pick { flex: 1 1 calc(50% - 5px); min-width: 0; }
+  .tag { margin-left: 6px; }
   .toggle span { width: 100%; justify-content: center; }
   .pick { padding-left: 10px; }
   .pick:not(.sort-small) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -332,3 +338,10 @@ details[open] > summary.agent::before { rotate: 90deg; }
   html { scroll-behavior: auto; }
   summary.agent::before { transition: none; }
 }
+
+.legal { max-width: 720px; padding-top: clamp(26px, 5vw, 46px); padding-bottom: 48px; }
+.legal h1 { margin: 0 0 8px; font-size: clamp(30px, 4.4vw, 42px); line-height: 1.1; letter-spacing: -0.026em; }
+.legal h2 { margin: 28px 0 6px; font-size: 18px; letter-spacing: -0.012em; }
+.legal p { margin: 0 0 10px; font-size: 15.5px; }
+.legal .lead { font-size: 17px; color: var(--muted); }
+.legal .quiet { margin-top: 28px; font-size: 14px; }

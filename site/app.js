@@ -8,7 +8,13 @@ const SIZES = {
   large: agents => agents > 50,
 }
 
-const DEFAULTS = { category: 'all', query: '', size: 'all', withTeams: false, sort: 'stars', descending: true }
+const SOURCES = {
+  all: () => true,
+  catalog: community => !community,
+  community: community => community,
+}
+
+const DEFAULTS = { category: 'all', query: '', size: 'all', source: 'all', withTeams: false, sort: 'stars', descending: true }
 const state = { ...DEFAULTS }
 
 const $ = id => document.getElementById(id)
@@ -58,6 +64,7 @@ const COLUMNS = [
       el('span', { class: 'initials', style: `--hue:${hueOf(company.name)}`, 'aria-hidden': 'true' }, initialsOf(company.name)),
       el('div', { class: 'who' },
         el('a', { class: 'open', href: `companies/${company.id}/` }, company.name),
+        company.community ? el('span', { class: 'tag', title: 'Found on GitHub and import-tested, not reviewed by hand' }, 'Community') : null,
         el('p', {}, company.description),
       ),
     ],
@@ -72,7 +79,7 @@ const COLUMNS = [
     label: 'Source ★',
     number: true,
     descending: true,
-    title: 'Stars of the project the company was generated from, not of the company',
+    title: 'Stars of the project a company comes from: the project it was generated from, or the repository holding it',
     value: company => company.source?.stars ?? -1,
     cell: company => (company.source ? el('span', { title: `${company.source.stars.toLocaleString('en')} stars on ${company.source.repo}` }, compact.format(company.source.stars)) : '–'),
   },
@@ -89,9 +96,10 @@ const COLUMNS = [
 
 const columnOf = id => COLUMNS.find(column => column.id === id)
 
-const matches = (company, { category, query, size, withTeams }) => {
+const matches = (company, { category, query, size, source, withTeams }) => {
   if (category !== 'all' && company.category !== category) return false
   if (!SIZES[size](company.agents.length)) return false
+  if (!SOURCES[source](company.community)) return false
   if (withTeams && company.teams.length === 0) return false
 
   const haystack = [
@@ -175,6 +183,7 @@ const syncUrl = () => {
   if (state.category !== DEFAULTS.category) params.set('category', state.category)
   if (state.query) params.set('q', state.query)
   if (state.size !== DEFAULTS.size) params.set('size', state.size)
+  if (state.source !== DEFAULTS.source) params.set('source', state.source)
   if (state.withTeams) params.set('teams', 'yes')
   if (state.sort !== DEFAULTS.sort || state.descending !== DEFAULTS.descending) params.set('sort', `${state.descending ? '-' : ''}${state.sort}`)
 
@@ -196,6 +205,7 @@ const render = () => {
 const syncControls = () => {
   $('search').value = state.query
   $('size').value = state.size
+  $('source').value = state.source
   $('with-teams').checked = state.withTeams
 }
 
@@ -206,6 +216,7 @@ const readUrl = () => {
 
   if (categories.some(category => category.id === params.get('category'))) state.category = params.get('category')
   if (Object.hasOwn(SIZES, params.get('size'))) state.size = params.get('size')
+  if (Object.hasOwn(SOURCES, params.get('source'))) state.source = params.get('source')
   state.query = params.get('q') ?? ''
   state.withTeams = params.get('teams') === 'yes'
 
@@ -225,7 +236,7 @@ const [catalog, allCategories] = await Promise.all([
 companies = catalog.companies
 categories = allCategories.filter(category => category.id === 'all' || companies.some(company => company.category === category.id))
 
-$('checked').textContent = `Last read ${new Date(catalog.fetchedAt).toLocaleDateString('en', { dateStyle: 'medium' })}.`
+$('checked').textContent = `Import-tested ${new Date(catalog.checkedAt).toLocaleDateString('en', { dateStyle: 'medium' })} on Paperclip ${catalog.paperclipVersion}.`
 $('sort').append(...COLUMNS.map(column => el('option', { value: column.id }, column.label)))
 
 readUrl()
@@ -237,6 +248,10 @@ $('search').addEventListener('input', event => {
 })
 $('size').addEventListener('change', event => {
   state.size = event.target.value
+  render()
+})
+$('source').addEventListener('change', event => {
+  state.source = event.target.value
   render()
 })
 $('with-teams').addEventListener('change', event => {

@@ -1,56 +1,21 @@
-import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 import yaml from 'js-yaml'
 
 import { levelsOf, reachedBy } from '../site/shared.js'
+import { api, blobsAt, each, frontmatter, licenseFileIn, licenseProblem, raw } from './github.mjs'
 
-const [outPath = 'results/companies.json'] = process.argv.slice(2)
-const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
-const sources = readJson('data/sources.json')
-const categories = new Set(readJson('data/categories.json').map(category => category.id))
-const token = process.env.GITHUB_TOKEN || execFileSync('gh', ['auth', 'token'], { encoding: 'utf8' }).trim()
+const [checkPath = 'results/check.json', outPath = 'results/companies.json'] = process.argv.slice(2)
+const { checkedAt, paperclipVersion, packages } = JSON.parse(readFileSync(checkPath, 'utf8'))
 
-const api = async path => {
-  const response = await fetch(`https://api.github.com/${path}`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' } })
+// The catalog has no LICENSE file GitHub can read; its README grants the license instead.
+const LICENSE_STATEMENTS = { 'paperclipai/companies': 'https://github.com/paperclipai/companies#license' }
 
-  if (response.status === 404) return null
-  if (!response.ok) throw new Error(`GitHub ${path}: HTTP ${response.status}`)
-
-  return response.json()
-}
-
-const raw = async (repo, commit, path) => {
-  const response = await fetch(`https://raw.githubusercontent.com/${repo}/${commit}/${path.split('/').map(encodeURIComponent).join('/')}`)
-
-  if (!response.ok) throw new Error(`${repo}/${path}: HTTP ${response.status}`)
-
-  return response.text()
-}
-
-const each = async (items, work, parallel = 16) => {
-  const results = new Array(items.length)
-  let next = 0
-
-  await Promise.all(Array.from({ length: parallel }, async () => {
-    while (next < items.length) {
-      const index = next++
-      results[index] = await work(items[index])
-    }
-  }))
-
-  return results
-}
-
-const frontmatter = source => {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)
-
-  return match ? (yaml.load(match[1]) ?? {}) : {}
-}
+class Unlistable extends Error {}
 
 const text = value => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : null)
-const agentSlug = reference => (typeof reference === 'string' ? (/agents\/([^/]+)\/AGENTS\.md$/.exec(reference)?.[1] ?? reference) : null)
+const agentSlug = reference => (typeof reference === 'string' ? (/([^/]+)\/AGENTS\.md$/.exec(reference)?.[1] ?? reference) : null)
 const licenseOf = repository => (repository?.license?.spdx_id && repository.license.spdx_id !== 'NOASSERTION' ? repository.license.spdx_id : null)
 
 const repositories = new Map()
@@ -61,25 +26,49 @@ const repositoryOf = name => {
   return repositories.get(name)
 }
 
-const readCompany = async ({ repo, commit, path, category, blobs }) => {
+const trees = new Map()
+
+const blobsOf = (repo, commit) => {
+  const key = `${repo}@${commit}`
+
+  if (!trees.has(key)) trees.set(key, blobsAt(repo, commit).then(blobs => blobs.map(blob => blob.path)))
+
+  return trees.get(key)
+}
+
+// The catalog's short names read well in a URL; anywhere else the owner keeps two packages apart.
+const idOf = ({ repo, path, community }) => {
+  const [owner, name] = repo.split('/')
+  const parts = !community ? [path] : path === '.' ? [owner, name] : [owner, path.split('/').at(-1)]
+
+  return parts.join('-').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()
+}
+
+const readCompany = async pack => {
+  const { repo, commit, path, category, community } = pack
+  const blobs = await blobsOf(repo, commit)
   const prefix = path === '.' ? '' : `${path}/`
   const inside = pattern => blobs.filter(blob => blob.startsWith(prefix) && pattern.test(blob.slice(prefix.length)))
-  const nameIn = (blob, depthFromEnd = 2) => blob.split('/').at(-depthFromEnd)
+  const folderOf = blob => blob.split('/').at(-2)
 
   const company = frontmatter(await raw(repo, commit, `${prefix}COMPANY.md`))
   const readme = blobs.includes(`${prefix}README.md`) ? await raw(repo, commit, `${prefix}README.md`) : ''
   const config = blobs.includes(`${prefix}.paperclip.yaml`) ? (yaml.load(await raw(repo, commit, `${prefix}.paperclip.yaml`)) ?? {}) : {}
 
-  const agents = await each(inside(/^agents\/[^/]+\/AGENTS\.md$/), async blob => {
-    const agent = frontmatter(await raw(repo, commit, blob))
-    const slug = nameIn(blob)
+  const read = await each(inside(/^agents\/[^/]+\/AGENTS\.md$/), async blob => ({ folder: folderOf(blob), agent: frontmatter(await raw(repo, commit, blob)) }))
+  // A reporting line can name an agent's slug as well as its folder, and the two can differ.
+  const folders = new Map(read.flatMap(({ folder, agent }) => [[folder, folder], [text(agent.slug) ?? folder, folder]]))
 
-    return { slug, name: text(agent.name) ?? slug, title: text(agent.title), reportsTo: agentSlug(agent.reportsTo) }
-  })
+  const agents = read.map(({ folder, agent }) => ({
+    slug: folder,
+    name: text(agent.name) ?? folder,
+    title: text(agent.title),
+    reportsTo: folders.get(agentSlug(agent.reportsTo)) ?? null,
+  }))
 
   const teams = await each(inside(/^teams\/[^/]+\/TEAM\.md$/), async blob => {
     const team = frontmatter(await raw(repo, commit, blob))
-    const slug = nameIn(blob)
+    const slug = folderOf(blob)
 
     return { slug, name: text(team.name) ?? slug, members: Array.isArray(team.includes) ? team.includes.length : 0 }
   })
@@ -90,61 +79,64 @@ const readCompany = async ({ repo, commit, path, category, blobs }) => {
     for (const [key, input] of Object.entries(agent?.inputs?.env ?? {})) inputs.set(key, inputs.get(key) || input?.requirement === 'required')
   }
 
-  // The package's README names the project it was generated from, e.g. "based on [gstack](https://github.com/garrytan/gstack)".
-  const sourceName = /based on \[[^\]]*\]\(https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?[/)]/i.exec(readme)?.[1]
-  const source = sourceName ? await repositoryOf(sourceName) : null
-  const commits = await api(`repos/${repo}/commits?per_page=1${path === '.' ? '' : `&path=${encodeURIComponent(path)}`}`)
+  // A catalog package's README names the project it was generated from, e.g. "based on [gstack](https://github.com/garrytan/gstack)". A community package counts as its own project, or writing that line would borrow another project's stars.
+  const named = community ? undefined : /based on \[[^\]]*\]\(https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?[/)]/i.exec(readme)?.[1]
+  const source = (named && await repositoryOf(named)) ?? await repositoryOf(repo)
+  const commits = await api(`repos/${repo}/commits?per_page=1&sha=${commit}${path === '.' ? '' : `&path=${encodeURIComponent(path)}`}`)
+  const licenseFile = licenseFileIn(blobs, path)
+  const licenseUrl = licenseFile ? `https://github.com/${repo}/blob/${commit}/${licenseFile}` : LICENSE_STATEMENTS[repo] ?? null
+  const problem = licenseProblem({ stated: text(company.license), repository: (await repositoryOf(repo))?.license?.spdx_id, proof: licenseUrl }) ?? (named ? licenseProblem({ repository: source?.license?.spdx_id, proof: licenseUrl }) : null)
+
+  if (problem !== null) throw new Unlistable(problem)
 
   return {
-    id: path === '.' ? repo.split('/')[1] : path.split('/').at(-1),
+    id: idOf(pack),
     name: text(company.name) ?? path,
     description: text(company.description) ?? '',
     category,
+    community,
     repo,
     path,
     commit,
-    license: text(company.license),
+    license: text(company.license) ?? licenseOf(await repositoryOf(repo)),
+    licenseUrl,
     authors: (Array.isArray(company.authors) ? company.authors : []).map(author => text(author?.name)).filter(Boolean),
     goals: (Array.isArray(company.goals) ? company.goals : []).map(text).filter(Boolean),
     inputs: [...inputs].map(([key, required]) => ({ key, required })).sort((a, b) => b.required - a.required || a.key.localeCompare(b.key)),
     source: source ? { repo: source.full_name, stars: source.stargazers_count, license: licenseOf(source), pushedAt: source.pushed_at } : null,
     updatedAt: commits?.[0]?.commit?.committer?.date ?? null,
+    checkWarnings: pack.warnings ?? 0,
     levels: levelsOf(agents),
     agents,
     teams,
-    skills: inside(/^skills\/[^/]+\/SKILL\.md$/).map(blob => nameIn(blob)).sort(),
+    skills: inside(/^skills\/[^/]+\/SKILL\.md$/).map(folderOf).sort(),
   }
 }
 
 const companies = []
 
-for (const { repo, companies: known } of sources) {
-  const head = await api(`repos/${repo}/commits/HEAD`)
-  const { tree, truncated } = await api(`repos/${repo}/git/trees/${head.sha}?recursive=1`)
+for (const pack of packages.filter(one => one.ok)) {
+  try {
+    const company = await readCompany(pack)
 
-  if (truncated) throw new Error(`${repo}: the tree came back truncated.`)
-
-  const blobs = tree.filter(entry => entry.type === 'blob').map(entry => entry.path)
-  const paths = blobs.map(blob => /^(?:(.+)\/)?COMPANY\.md$/.exec(blob)).filter(Boolean).map(match => match[1] ?? '.')
-  const unknown = paths.filter(path => !categories.has(known[path]))
-
-  // A new package gets its category on purpose; until then the last published list stays online.
-  if (unknown.length > 0) throw new Error(`${repo}: no category for ${unknown.join(', ')}: add them to data/sources.json.`)
-
-  for (const path of paths) {
-    try {
-      const company = await readCompany({ repo, commit: head.sha, path, category: known[path], blobs })
-
-      if (company.agents.length === 0) console.warn(`${repo}/${path}: no agents, left out`)
-      else companies.push(company)
-
-      const lost = company.agents.length - reachedBy(company.agents)
-
-      if (lost > 0) console.warn(`${repo}/${path}: ${lost} agents report in a circle and miss the org chart`)
-    } catch (error) {
-      if (!(error instanceof yaml.YAMLException)) throw error
-      console.warn(`${repo}/${path}: unreadable YAML, left out: ${error.reason}`)
+    if (company.agents.length === 0) {
+      console.warn(`${pack.repo}/${pack.path}: no agents, left out`)
+      continue
     }
+
+    const lost = company.agents.length - reachedBy(company.agents)
+
+    if (lost > 0) console.warn(`${pack.repo}/${pack.path}: ${lost} agents report in a circle and miss the org chart`)
+
+    companies.push(company)
+  } catch (error) {
+    if (error instanceof Unlistable) {
+      console.warn(`${pack.repo}/${pack.path}: ${error.message}, left out`)
+      continue
+    }
+
+    if (!(error instanceof yaml.YAMLException)) throw error
+    console.warn(`${pack.repo}/${pack.path}: unreadable YAML, left out: ${error.reason}`)
   }
 }
 
@@ -154,5 +146,5 @@ const twice = ids.filter((id, index) => ids.indexOf(id) !== index)
 if (twice.length > 0) throw new Error(`Two companies share the id ${twice.join(', ')}.`)
 
 mkdirSync(dirname(outPath), { recursive: true })
-writeFileSync(outPath, `${JSON.stringify({ fetchedAt: new Date().toISOString(), companies }, null, 1)}\n`)
+writeFileSync(outPath, `${JSON.stringify({ fetchedAt: new Date().toISOString(), checkedAt, paperclipVersion, companies }, null, 1)}\n`)
 console.log(`${companies.length} companies written to ${outPath}`)

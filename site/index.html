@@ -57,6 +57,14 @@
             <option value="large">Over 50 agents</option>
           </select>
         </label>
+        <label class="pick">
+          <span>Source</span>
+          <select id="source">
+            <option value="all">All sources</option>
+            <option value="catalog">Paperclip catalog</option>
+            <option value="community">Community</option>
+          </select>
+        </label>
         <label class="pick sort-small">
           <span>Sort</span>
           <select id="sort"></select>
@@ -76,17 +84,17 @@
     <section class="how" id="how">
       <h2>How it's built</h2>
       <ol class="steps">
-        <li><strong>Read from the package</strong>Every week, CI reads each company package from its repository: <code>COMPANY.md</code>, its agents, teams and skills.</li>
-        <li><strong>Counted, not judged</strong>Agents, skills and teams are the package's own files, and levels are the longest reporting line in its org chart.</li>
-        <li><strong>Broken packages drop out</strong>A package without agents or with unreadable metadata leaves the list until it is fixed.</li>
+        <li><strong>Found on GitHub</strong>A search finds every <code>COMPANY.md</code> of the Agent Companies format. Only packages with a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not.</li>
+        <li><strong>Import-tested weekly</strong>CI imports each package as a dry run into a throwaway Paperclip, the same import you would run. Community packages stay at the commit that was found.</li>
+        <li><strong>Failures drop out</strong>A package that does not import, after one retry, leaves the list until it passes again.</li>
       </ol>
-      <p class="limits"><strong>What this does not prove.</strong> We count these companies, we do not run them, so nothing here says how well one works or what it costs to run. It is not a security audit. Source stars and update dates belong to the project a company was generated from, not to the company: several companies can share one project, and a package can be older than its project. Agents act with whatever access you give them, so read a package before you import it.</p>
+      <p class="limits"><strong>What this does not prove.</strong> A dry run shows that Paperclip accepts a package, not that its agents do good work, and nothing here says what a company costs to run. It is not a security audit. Community packages are found automatically and not reviewed by hand. Source stars and update dates belong to the project a company comes from: for the catalog the project it was generated from, for the community the repository holding it. Several companies can share one project, and a catalog package can be older than its project. Agents act with whatever access you give them, so read a package before you import it.</p>
     </section>
   </main>
 
   <footer class="bottom">
     <nav class="all-companies" aria-label="All companies"><h2>All companies</h2><ul><!--all-companies--></ul></nav>
-    <p>An independent list, not affiliated with Paperclip. Company packages belong to their authors; each company's page links its source and license. <a href="https://github.com/T-AI-Labs/PaperclipDesk">PaperclipDesk</a>, a Windows app for Paperclip, is made by the maintainers of this list.</p>
+    <p>An independent list, not affiliated with Paperclip. Names and texts come from the company packages, which belong to their authors and stay under their licenses; each company's page links its source and license. <a href="https://github.com/T-AI-Labs/PaperclipDesk">PaperclipDesk</a>, a Windows app for Paperclip, is made by the maintainers of this list. <a href="privacy/">Privacy policy</a></p>
   </footer>
 
   <script src="app.js" type="module"></script>
