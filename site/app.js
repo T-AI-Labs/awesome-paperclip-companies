@@ -84,6 +84,22 @@ const COLUMNS = [
     cell: company => (company.source ? el('span', { title: `${company.source.stars.toLocaleString('en')} stars on ${company.source.repo}` }, compact.format(company.source.stars)) : '–'),
   },
   {
+    id: 'growth',
+    label: 'Growth',
+    number: true,
+    descending: true,
+    title: 'Stars the project gained since our earliest snapshot in the past month',
+    value: company => (company.source?.growth ? company.source.growth.gained / company.source.growth.days : -Infinity),
+    cell: company => {
+      const growth = company.source?.growth
+
+      return growth
+        ? el('span', { class: 'growth', title: `${growth.gained.toLocaleString('en')} stars on ${company.source.repo} since ${longDate(growth.since)}` },
+          `${growth.gained > 0 ? '+' : ''}${compact.format(growth.gained)}`, el('small', {}, `${growth.days} days`))
+        : '–'
+    },
+  },
+  {
     id: 'updated',
     label: 'Source updated',
     number: true,

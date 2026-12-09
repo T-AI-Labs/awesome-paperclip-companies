@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 import yaml from 'js-yaml'
@@ -145,6 +145,34 @@ const ids = companies.map(company => company.id)
 const twice = ids.filter((id, index) => ids.indexOf(id) !== index)
 
 if (twice.length > 0) throw new Error(`Two companies share the id ${twice.join(', ')}.`)
+
+// GitHub no longer tells when a star was given, so growth is measured from our own snapshots, one per repository and day.
+const HISTORY = 'data/history.json'
+const DAY = 86_400_000
+const KEEP_DAYS = 400
+const today = new Date().toISOString().slice(0, 10)
+const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, 'utf8')) : {}
+const ageOf = day => Math.round((Date.parse(today) - Date.parse(day)) / DAY)
+
+for (const { source } of companies) {
+  if (!source) continue
+
+  const snapshots = (history[source.repo] ??= {})
+  snapshots[today] = source.stars
+  const then = Object.keys(snapshots).filter(day => ageOf(day) >= 5 && ageOf(day) <= 31).sort()[0]
+
+  source.growth = then === undefined ? null : { gained: source.stars - snapshots[then], days: ageOf(then), since: then }
+}
+
+for (const snapshots of Object.values(history)) {
+  for (const day of Object.keys(snapshots)) if (ageOf(day) > KEEP_DAYS) delete snapshots[day]
+}
+
+const sortedHistory = Object.keys(history)
+  .sort((a, b) => a.localeCompare(b))
+  .map(repo => `  ${JSON.stringify(repo)}: ${JSON.stringify(Object.fromEntries(Object.entries(history[repo]).sort()))}`)
+
+writeFileSync(HISTORY, `{\n${sortedHistory.join(',\n')}\n}\n`)
 
 mkdirSync(dirname(outPath), { recursive: true })
 writeFileSync(outPath, `${JSON.stringify({ fetchedAt: new Date().toISOString(), checkedAt, paperclipVersion, companies }, null, 1)}\n`)

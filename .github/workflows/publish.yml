@@ -59,13 +59,12 @@ jobs:
   build:
     needs: check
     runs-on: ubuntu-latest
+    # Runs no package code, so it may write back data/history.json, the star snapshots growth is measured from.
     permissions:
-      contents: read
+      contents: write
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
 
       - uses: actions/download-artifact@v4
         with:
@@ -82,6 +81,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run fetch
+
+      - name: Keep the star snapshots
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git diff --quiet -- data/history.json && exit 0
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git commit -q -m "Update star snapshots"
+          git pull -q --rebase
+          git push -q
 
       - name: Assemble the site
         run: npm run assemble
