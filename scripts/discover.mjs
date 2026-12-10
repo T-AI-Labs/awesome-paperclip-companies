@@ -3,7 +3,7 @@ import { dirname } from 'node:path'
 
 import yaml from 'js-yaml'
 
-import { api, blobsAt, each, frontmatter, isEnglish, licenseFileIn, licenseProblem, raw } from './github.mjs'
+import { api, blobsAt, categoryOf, each, frontmatter, isEnglish, licenseFileIn, licenseProblem, raw } from './github.mjs'
 
 const [reportPath = 'results/discovered.json'] = process.argv.slice(2)
 const FOUND = 'data/found.json'
@@ -17,17 +17,6 @@ const catalogSlugs = new Set(readJson('data/sources.json').flatMap(source => Obj
 const known = existsSync(FOUND) ? readJson(FOUND) : []
 
 const NOT_A_RELEASE = /(^|\/)(tests?|fixtures?|__misc__|samples?|examples?|worked-examples|exports?|backups?|temp|tmp|locales?|[^/]*\.bak)(\/|$)/i
-
-const CATEGORY_WORDS = [
-  ['business', /\b(legal|law|litigation|finance|financial|accounting|venture|capital|marketing|seo|recruit|real.?estate|realty|e-?commerce|consult|customer|sales|people.op|agency|governance|advisory)/i],
-  ['security', /\b(security|segurança|pentest|penetration|vulnerabilit|red.team|cyber|audit firm)/i],
-  ['creative', /\b(game|video|youtube|podcast|film|music|creative|publishing|media|animation|comic)/i],
-  ['software', /\b(software|engineer|engenharia|developer|devops|saas|code|coding|programming|full.?stack|web app|solver|dev\b|mvp)/i],
-  ['research', /\b(research|scien|study|studies|academic|lab\b|intelligence)/i],
-]
-
-const categoryIn = text => CATEGORY_WORDS.find(([, words]) => words.test(text))?.[0]
-const categoryOf = (name, description) => categoryIn(name) ?? categoryIn(description) ?? 'business'
 
 const search = async () => {
   const hits = []

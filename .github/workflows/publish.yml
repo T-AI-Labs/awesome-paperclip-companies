@@ -6,14 +6,22 @@ on:
     branches: [main]
     paths-ignore:
       - README.md
+      - data/history.json
   schedule:
-    - cron: "17 5 * * 1"
+    - cron: "23 3 * * *"
+    # Hourly runs only refresh stars, forks, issues and the last push in data/live.json.
+    - cron: "47 * * * *"
   workflow_dispatch:
 
 permissions: {}
 
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   check:
+    if: github.event.schedule != '47 * * * *'
     runs-on: ubuntu-latest
     # The packages are third-party files, so this job holds no secrets and a read-only token.
     permissions:
@@ -29,6 +37,14 @@ jobs:
           node-version: 24
 
       - run: npm ci --omit=dev
+
+      - name: Find new companies on GitHub
+        if: github.event_name != 'pull_request'
+        # A failed search leaves data/found.json as it is, and the known companies are still checked.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run discover
 
       - name: Install Paperclip
         run: npm install --global paperclipai@latest
@@ -54,23 +70,24 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: check
-          path: results/check.json
+          path: |
+            results/check.json
+            data/found.json
 
   build:
     needs: check
     runs-on: ubuntu-latest
+    # Writes back data/found.json, data/history.json and README.md; nothing in this job runs code from the packages.
     permissions:
-      contents: read
+      contents: write
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
 
       - uses: actions/download-artifact@v4
         with:
           name: check
-          path: results
+          path: .
 
       - uses: actions/setup-node@v4
         with:
@@ -83,16 +100,63 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run fetch
 
-      - name: Assemble the site
-        run: npm run assemble
+      - name: Assemble the site and the README
+        run: |
+          npm run assemble
+          npm run readme
+
+      - name: Refresh the live numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run live
+
+      - name: Keep the new companies, the star snapshots and the README
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/found.json data/history.json README.md
+          git diff --cached --quiet || git commit -m "Update companies, star snapshots and README"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  live:
+    if: github.event.schedule == '47 * * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: npm ci --omit=dev
+
+      - name: Take the companies from the published site
+        run: |
+          curl -fsSL --retry 3 --create-dirs -o results/companies.json https://t-ai-labs.github.io/awesome-paperclip-companies/data/companies.json
+          npm run assemble
+
+      - name: Refresh the live numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run live
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
   publish:
-    needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build, live]
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.live.result == 'success') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

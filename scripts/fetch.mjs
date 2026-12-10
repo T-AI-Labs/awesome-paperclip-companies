@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 import yaml from 'js-yaml'
@@ -7,6 +8,8 @@ import { levelsOf, reachedBy } from '../site/shared.js'
 import { api, blobsAt, each, frontmatter, isEnglish, licenseFileIn, licenseProblem, raw } from './github.mjs'
 
 const [checkPath = 'results/check.json', outPath = 'results/companies.json'] = process.argv.slice(2)
+const HISTORY = 'data/history.json'
+const DAY = 86_400_000
 const { checkedAt, paperclipVersion, packages } = JSON.parse(readFileSync(checkPath, 'utf8'))
 
 // The catalog has no LICENSE file GitHub can read; its README grants the license instead.
@@ -16,6 +19,33 @@ class Unlistable extends Error {}
 
 const text = value => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : null)
 const agentSlug = reference => (typeof reference === 'string' ? (/([^/]+)\/AGENTS\.md$/.exec(reference)?.[1] ?? reference) : null)
+const skillSlug = reference => (typeof reference === 'string' ? (/([^/]+)\/SKILL\.md$/.exec(reference)?.[1] ?? reference) : null)
+
+// The same file copied into several companies gets the same key, so the site lists it once.
+const keyOf = source => createHash('sha1').update(source.replace(/\r\n/g, '\n').trim()).digest('hex').slice(0, 10)
+
+const SUMMARY = 280
+const plainOf = markdown => markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]+/g, '').replace(/\s+/g, ' ').trim()
+
+// Agents rarely state a description, so the first paragraph of prose stands in for one.
+const summaryOf = (stated, source) => {
+  const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---/, '')
+  const paragraph = text(stated) || body.split(/\r?\n\s*\r?\n/).map(block => block.trim()).find(block => block && !/^(#|```|\||-|\*|>|<|\d+\.)/.test(block))
+  const plain = paragraph ? plainOf(paragraph) : ''
+  const cut = plain.lastIndexOf(' ', SUMMARY)
+
+  return plain.length <= SUMMARY ? plain : `${plain.slice(0, cut > SUMMARY / 2 ? cut : SUMMARY)}…`
+}
+
+const lenientFrontmatter = source => {
+  try {
+    return frontmatter(source)
+  } catch (error) {
+    if (error instanceof yaml.YAMLException) return {}
+    throw error
+  }
+}
+
 const licenseOf = repository => (repository?.license?.spdx_id && repository.license.spdx_id !== 'NOASSERTION' ? repository.license.spdx_id : null)
 
 const repositories = new Map()
@@ -31,7 +61,7 @@ const trees = new Map()
 const blobsOf = (repo, commit) => {
   const key = `${repo}@${commit}`
 
-  if (!trees.has(key)) trees.set(key, blobsAt(repo, commit).then(blobs => blobs.map(blob => blob.path)))
+  if (!trees.has(key)) trees.set(key, blobsAt(repo, commit).then(blobs => blobs?.map(blob => blob.path) ?? null))
 
   return trees.get(key)
 }
@@ -47,6 +77,9 @@ const idOf = ({ repo, path, community }) => {
 const readCompany = async pack => {
   const { repo, commit, path, category, community } = pack
   const blobs = await blobsOf(repo, commit)
+
+  if (blobs === null) throw new Unlistable('the package is gone from its commit')
+
   const prefix = path === '.' ? '' : `${path}/`
   const inside = pattern => blobs.filter(blob => blob.startsWith(prefix) && pattern.test(blob.slice(prefix.length)))
   const folderOf = blob => blob.split('/').at(-2)
@@ -55,16 +88,32 @@ const readCompany = async pack => {
   const readme = blobs.includes(`${prefix}README.md`) ? await raw(repo, commit, `${prefix}README.md`) : ''
   const config = blobs.includes(`${prefix}.paperclip.yaml`) ? (yaml.load(await raw(repo, commit, `${prefix}.paperclip.yaml`)) ?? {}) : {}
 
-  const read = await each(inside(/^agents\/[^/]+\/AGENTS\.md$/), async blob => ({ folder: folderOf(blob), agent: frontmatter(await raw(repo, commit, blob)) }))
+  const read = await each(inside(/^agents\/[^/]+\/AGENTS\.md$/), async blob => {
+    const file = await raw(repo, commit, blob)
+
+    return { folder: folderOf(blob), agent: frontmatter(file), file }
+  })
   // A reporting line can name an agent's slug as well as its folder, and the two can differ.
   const folders = new Map(read.flatMap(({ folder, agent }) => [[folder, folder], [text(agent.slug) ?? folder, folder]]))
 
-  const agents = read.map(({ folder, agent }) => ({
+  const agents = read.map(({ folder, agent, file }) => ({
     slug: folder,
     name: text(agent.name) ?? folder,
     title: text(agent.title),
     reportsTo: folders.get(agentSlug(agent.reportsTo)) ?? null,
+    key: keyOf(file),
+    description: summaryOf(agent.description, file),
+    skills: (Array.isArray(agent.skills) ? agent.skills : []).map(skillSlug).filter(Boolean),
   }))
+
+  // One broken skill file should not cost a company that imports fine.
+  const skills = await each(inside(/^skills\/[^/]+\/SKILL\.md$/), async blob => {
+    const file = await raw(repo, commit, blob)
+    const skill = lenientFrontmatter(file)
+    const slug = folderOf(blob)
+
+    return { slug, name: text(skill.name) ?? slug, key: keyOf(file), description: summaryOf(skill.description, file) }
+  })
 
   const teams = await each(inside(/^teams\/[^/]+\/TEAM\.md$/), async blob => {
     const team = frontmatter(await raw(repo, commit, blob))
@@ -104,13 +153,13 @@ const readCompany = async pack => {
     authors: (Array.isArray(company.authors) ? company.authors : []).map(author => text(author?.name)).filter(Boolean),
     goals: (Array.isArray(company.goals) ? company.goals : []).map(text).filter(Boolean),
     inputs: [...inputs].map(([key, required]) => ({ key, required })).sort((a, b) => b.required - a.required || a.key.localeCompare(b.key)),
-    source: source ? { repo: source.full_name, stars: source.stargazers_count, license: licenseOf(source), pushedAt: source.pushed_at } : null,
+    source: source ? { repo: source.full_name, stars: source.stargazers_count, forks: source.forks_count, issues: source.open_issues_count, license: licenseOf(source), language: source.language ?? undefined, createdAt: source.created_at, pushedAt: source.pushed_at } : null,
     updatedAt: commits?.[0]?.commit?.committer?.date ?? null,
     checkWarnings: pack.warnings ?? 0,
     levels: levelsOf(agents),
     agents,
     teams,
-    skills: inside(/^skills\/[^/]+\/SKILL\.md$/).map(folderOf).sort(),
+    skills: skills.sort((a, b) => a.slug.localeCompare(b.slug)),
   }
 }
 
@@ -145,6 +194,46 @@ const ids = companies.map(company => company.id)
 const twice = ids.filter((id, index) => ids.indexOf(id) !== index)
 
 if (twice.length > 0) throw new Error(`Two companies share the id ${twice.join(', ')}.`)
+
+// GitHub no longer tells when a star was given, so growth is measured from our own nightly snapshots.
+const today = new Date().toISOString().slice(0, 10)
+const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, 'utf8')) : {}
+const daysBefore = day => Math.round((Date.parse(today) - Date.parse(day)) / DAY)
+
+for (const source of new Map(companies.filter(company => company.source).map(company => [company.source.repo, company.source])).values()) {
+  const snapshots = (history[source.repo] ??= {})
+
+  snapshots[today] = source.stars
+}
+
+for (const { source } of companies) {
+  if (!source) continue
+
+  const snapshots = history[source.repo]
+  const then = Object.keys(snapshots).filter(day => daysBefore(day) >= 5 && daysBefore(day) <= 31).sort()[0]
+
+  if (then) source.growth = { gained: source.stars - snapshots[then], days: daysBefore(then), since: then }
+}
+
+const KEEP_DAYS = 400
+// Runs are nightly, so past the growth window one snapshot a week is enough.
+const DAILY_DAYS = 35
+
+for (const snapshots of Object.values(history)) {
+  const weeks = new Set()
+
+  for (const day of Object.keys(snapshots).sort()) {
+    const age = daysBefore(day)
+    const week = Math.floor(Date.parse(day) / (7 * DAY))
+
+    if (age > KEEP_DAYS || (age > DAILY_DAYS && weeks.has(week))) delete snapshots[day]
+    else if (age > DAILY_DAYS) weeks.add(week)
+  }
+}
+
+const sortedHistory = Object.keys(history).sort((a, b) => a.localeCompare(b)).map(repo => `  ${JSON.stringify(repo)}: ${JSON.stringify(Object.fromEntries(Object.entries(history[repo]).sort()))}`)
+
+writeFileSync(HISTORY, `{\n${sortedHistory.join(',\n')}\n}\n`)
 
 mkdirSync(dirname(outPath), { recursive: true })
 writeFileSync(outPath, `${JSON.stringify({ fetchedAt: new Date().toISOString(), checkedAt, paperclipVersion, companies }, null, 1)}\n`)
