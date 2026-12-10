@@ -512,7 +512,7 @@ const emptyRow = count => el('tr', {}, el('td', { class: 'empty', colspan: Strin
 let list = []
 let matched = 0
 const flipped = new Set()
-let collapsed = localStorage.getItem('collapse-groups') !== '0'
+let collapsed = localStorage.getItem('collapse-groups') === '1'
 
 // An agent belongs to one company and a skill's stars to its repository, so the list shows one group per company or repository.
 const GROUP_KEYS = { agents: part => part.home.company.id, skills: part => sourceOf(part)?.repo ?? part.home.company.repo }
