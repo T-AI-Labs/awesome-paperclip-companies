@@ -127,6 +127,18 @@ const skillAt = new Map()
 
 for (const part of skills) for (const { company, item } of part.places) skillAt.set(`${company.id}/${item.slug}`, part)
 
+const orgRank = new Map()
+
+for (const company of companies) {
+  let rank = 0
+  const walk = nodes => nodes.forEach(node => {
+    orgRank.set(`${company.id}/${node.slug}`, rank++)
+    walk(node.reports)
+  })
+
+  walk(orgOf(company.agents))
+}
+
 for (const part of parts) {
   derivePart(part)
   part.category = unique(part.places.map(place => place.company.category))
@@ -498,11 +510,91 @@ const emptyRow = count => el('tr', {}, el('td', { class: 'empty', colspan: Strin
   el('button', { class: 'button primary', type: 'button', onclick: reset }, 'Clear filters')))
 
 let list = []
+let matched = 0
+const flipped = new Set()
+let collapsed = localStorage.getItem('collapse-groups') !== '0'
+
+// An agent belongs to one company and a skill's stars to its repository, so the list shows one group per company or repository.
+const GROUP_KEYS = { agents: part => part.home.company.id, skills: part => sourceOf(part)?.repo ?? part.home.company.repo }
+const groupTotals = Object.fromEntries(Object.entries(GROUP_KEYS).map(([view, keyOf]) => [view, VIEWS[view].items.reduce((totals, item) => totals.set(keyOf(item), (totals.get(keyOf(item)) ?? 0) + 1), new Map())]))
+const PER_ITEM = new Set(['used', 'partSkills', 'partAgents'])
+
+const groupItems = items => {
+  const keyOf = GROUP_KEYS[state.view]
+
+  if (!keyOf) return items
+
+  const byKey = new Map()
+
+  for (const item of items) {
+    const key = keyOf(item)
+
+    if (!byKey.has(key)) byKey.set(key, { id: key, lead: item, members: [] })
+    byKey.get(key).members.push(item)
+  }
+
+  return [...byKey.values()].map(group => {
+    if (state.view === 'agents') group.members.sort((a, b) => orgRankOf(a) - orgRankOf(b))
+
+    return group.members.length === 1 ? group.lead : group
+  })
+}
+
+const orgRankOf = part => orgRank.get(`${part.home.company.id}/${part.home.item.slug}`)
+
+const isExpanded = group => flipped.has(group.id) === collapsed
+
+const groupCell = group => {
+  const { lead, members } = group
+  const open = isExpanded(group)
+  const total = groupTotals[state.view].get(group.id)
+  const company = lead.home.company
+  const byCompany = state.view === 'agents'
+  const title = byCompany ? company.name : group.id
+  const inCompanies = unique(members.flatMap(member => member.companies))
+  const names = members.slice(0, 4).map(member => member.name).join(', ')
+
+  return el('td', { class: 'cell-agent' },
+    el('div', { class: 'agent' },
+      avatar(byCompany ? company : { name: title.split('/').at(-1) }),
+      el('div', {},
+        el('div', { class: 'agent-head' },
+          el('span', { class: 'agent-name' }, title),
+          state.category.length !== 1 ? categoryPill(company.category) : null),
+        el('div', { class: 'agent-from' }, byCompany ? fromLine(company) : `in ${inCompanies[0].name}${inCompanies.length > 1 ? ` and ${inCompanies.length - 1} more` : ''}`),
+        el('p', { class: 'agent-desc' }, `${names}${members.length > 4 ? ` and ${members.length - 4} more` : ''}`),
+        el('button', { class: 'bundle-toggle', type: 'button', 'aria-expanded': String(open) },
+          `${open ? 'Hide' : 'Show'} ${plural(members.length, VIEWS[state.view].kind)}${members.length < total ? ` (${total - members.length} filtered out)` : ''}`))))
+}
+
+const itemRow = (item, columns, index) => el('tr', { 'data-id': item.id, class: state.open === item.id ? 'is-open' : undefined }, columns.map(id => COLUMNS[id].cell(item, index)))
+
+const groupRows = (group, columns, index) => {
+  const head = el('tr', { 'data-group': group.id, 'data-open': String(isExpanded(group)), class: 'bundle' }, columns.map(id => {
+    if (id === 'part') return groupCell(group)
+    if (PER_ITEM.has(id)) return el('td', { class: 'num' })
+
+    return COLUMNS[id].cell(group.lead, index)
+  }))
+
+  if (!isExpanded(group)) return [head]
+
+  return [head, ...group.members.map(member => {
+    const cell = COLUMNS.part.cell(member)
+
+    cell.colSpan = columns.length - 1
+
+    return el('tr', { 'data-id': member.id, class: `member${state.open === member.id ? ' is-open' : ''}` }, el('td', { class: 'rank' }), cell)
+  })]
+}
 
 const renderRows = () => {
-  const rows = list.slice(0, shown).map((company, index) => el('tr', { 'data-id': company.id, class: state.open === company.id ? 'is-open' : undefined }, columnsOf().map(id => COLUMNS[id].cell(company, index))))
+  const columns = columnsOf()
+  const rows = list.slice(0, shown).flatMap((item, index) => (item.members ? groupRows(item, columns, index) : [itemRow(item, columns, index)]))
 
-  $('rows').replaceChildren(...(rows.length > 0 ? rows : [emptyRow(columnsOf().length)]))
+  $('rows').replaceChildren(...(rows.length > 0 ? rows : [emptyRow(columns.length)]))
+  $('collapse-pick').hidden = !list.slice(0, shown).some(item => item.members)
+  $('collapse').checked = collapsed
 
   const left = list.length - shown
 
@@ -537,8 +629,11 @@ const syncUrl = () => {
 const render = () => {
   const filter = filterOf()
 
-  list = VIEWS[state.view].items.filter(company => matches(company, filter)).sort(sorter())
-  if (filter.words.length > 0 && (state.sort === 'popular' || state.sort === 'trending')) list.sort((a, b) => relevance(a, filter.words) - relevance(b, filter.words))
+  const items = VIEWS[state.view].items.filter(company => matches(company, filter)).sort(sorter())
+
+  if (filter.words.length > 0 && (state.sort === 'popular' || state.sort === 'trending')) items.sort((a, b) => relevance(a, filter.words) - relevance(b, filter.words))
+  matched = items.length
+  list = groupItems(items)
   renderGroups()
   renderFacets()
   renderActive()
@@ -546,9 +641,10 @@ const render = () => {
   renderHead()
   renderRows()
   $('kind-note').textContent = state.view === 'companies' && state.category.length === 1 ? `${plainLabel(state.category[0])}: ${categoryOf[state.category[0]].description}.` : VIEWS[state.view].note
-  $('facets-done').textContent = `Show ${whole.format(list.length)} ${list.length === 1 ? 'result' : 'results'}`
-  $('count').title = `${whole.format(list.length)} of ${countText(VIEWS[state.view].items.length)}${state.sort !== DEFAULTS.sort ? `, by ${sortsOf()[state.sort].label.toLowerCase()}` : ''}`
-  $('count').replaceChildren(el('strong', {}, whole.format(list.length)), ` ${countText(list.length).split(' ').slice(1).join(' ')}`)
+  $('facets-done').textContent = `Show ${whole.format(matched)} ${matched === 1 ? 'result' : 'results'}`
+  $('count').title = `${whole.format(matched)} of ${countText(VIEWS[state.view].items.length)}${matched > list.length ? ` in ${whole.format(list.length)} ${state.view === 'agents' ? 'companies' : 'repositories'}` : ''}${state.sort !== DEFAULTS.sort ? `, by ${sortsOf()[state.sort].label.toLowerCase()}` : ''}`
+  $('count').replaceChildren(el('strong', {}, whole.format(matched)), ` ${countText(matched).split(' ').slice(1).join(' ')}`)
+
   $('reset').hidden = !isFiltered()
   history.replaceState(history.state, '', syncUrl())
 }
@@ -980,6 +1076,15 @@ $('more').addEventListener('click', () => {
 })
 
 $('rows').addEventListener('click', event => {
+  const head = event.target.closest('tr[data-group]')
+
+  if (head && !event.target.closest('a')) {
+    if (flipped.has(head.dataset.group)) flipped.delete(head.dataset.group)
+    else flipped.add(head.dataset.group)
+    renderRows()
+    return
+  }
+
   const link = event.target.closest('a[data-open]')
 
   if (link && (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) return
@@ -993,6 +1098,13 @@ $('rows').addEventListener('click', event => {
 })
 
 $('scrim').addEventListener('click', closeDrawer)
+
+$('collapse').addEventListener('change', event => {
+  collapsed = event.target.checked
+  localStorage.setItem('collapse-groups', collapsed ? '1' : '0')
+  flipped.clear()
+  renderRows()
+})
 
 addEventListener('popstate', () => {
   readUrl()
