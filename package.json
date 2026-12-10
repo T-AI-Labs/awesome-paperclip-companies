@@ -8,7 +8,9 @@
     "fetch": "node scripts/fetch.mjs results/check.json results/companies.json",
     "assemble": "node scripts/assemble.mjs results/companies.json public",
     "readme": "node scripts/readme.mjs results/companies.json",
-    "og": "node scripts/og.mjs results/companies.json"
+    "og": "node scripts/og.mjs results/companies.json",
+    "live": "node scripts/live.mjs public",
+    "serve": "node scripts/serve.mjs public"
   },
   "dependencies": {
     "js-yaml": "^4.1.0"
