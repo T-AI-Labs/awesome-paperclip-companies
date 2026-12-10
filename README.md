@@ -5,16 +5,16 @@
 # Awesome Paperclip Companies
 
 **Start an AI company with one command.**<br>
-103 ready-made companies for [Paperclip](https://github.com/paperclipai/paperclip), compared side by side and import-tested every week.
+101 ready-made companies for [Paperclip](https://github.com/paperclipai/paperclip), compared side by side and import-tested every night.
 
-[![Companies](https://img.shields.io/badge/companies-103-0f766e)](https://t-ai-labs.github.io/awesome-paperclip-companies/)
-[![Import-tested weekly](https://img.shields.io/badge/import--tested-weekly-0f766e)](#how-every-company-is-tested)
+[![Companies](https://img.shields.io/badge/companies-101-0f766e)](https://t-ai-labs.github.io/awesome-paperclip-companies/)
+[![Import-tested nightly](https://img.shields.io/badge/import--tested-nightly-0f766e)](#how-every-company-is-tested)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/T-AI-Labs/awesome-paperclip-companies?style=flat&color=0f766e)](https://github.com/T-AI-Labs/awesome-paperclip-companies/stargazers)
 
-### [Browse all 103 companies →](https://t-ai-labs.github.io/awesome-paperclip-companies/)
+### [Browse all 101 companies →](https://t-ai-labs.github.io/awesome-paperclip-companies/)
 
-<a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#start-here">Start here</a> &nbsp;·&nbsp; <a href="#all-companies">All companies</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a> &nbsp;·&nbsp; <a href="https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml">Suggest a company</a>
+<a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#start-here">Start here</a> &nbsp;·&nbsp; <a href="#all-companies">All companies</a> &nbsp;·&nbsp; <a href="#org-structures">Org structures</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a> &nbsp;·&nbsp; <a href="https://github.com/T-AI-Labs/awesome-paperclip-companies/issues/new?template=suggest-company.yml">Suggest a company</a>
 
 <br>
 
@@ -94,7 +94,7 @@ npx companies.sh add paperclipai/companies/agency-agents
 
 ## All companies
 
-<p><a href="#software">💻 Software <sup>37</sup></a> &nbsp;·&nbsp; <a href="#security">🔒 Security <sup>4</sup></a> &nbsp;·&nbsp; <a href="#research">🔬 Research <sup>9</sup></a> &nbsp;·&nbsp; <a href="#creative">🎨 Creative <sup>14</sup></a> &nbsp;·&nbsp; <a href="#business">💼 Business <sup>39</sup></a></p>
+<p><a href="#software">💻 Software <sup>36</sup></a> &nbsp;·&nbsp; <a href="#security">🔒 Security <sup>4</sup></a> &nbsp;·&nbsp; <a href="#research">🔬 Research <sup>9</sup></a> &nbsp;·&nbsp; <a href="#creative">🎨 Creative <sup>13</sup></a> &nbsp;·&nbsp; <a href="#business">💼 Business <sup>39</sup></a></p>
 
 Sorted by stars. Each name opens a page with the full org chart, goals, teams, skills and the import command.
 
@@ -106,14 +106,14 @@ Engineering teams that plan, build, review and ship.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Superpowers Dev Shop**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/superpowers/) | A disciplined software development company powered by the Superpowers workflow… | 4 | 14 | – | 311.7K |
-| [**GStack**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/gstack/) | Engineering company powered by gstack workflow skills — distinct cognitive modes for… | 5 | 27 | 1 | 138.8K |
-| [**Fullstack Forge**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/fullstack-forge/) | A full-service software development consultancy with 66 specialized skills covering 12… | 49 | 66 | 10 | 12.2K |
-| [**ClawTeam Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-engineering/) | Agentic software engineering through self-organizing multi-agent teams that plan, build… | 5 | 1 | – | 5.5K |
+| [**Superpowers Dev Shop**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/superpowers/) | A disciplined software development company powered by the Superpowers workflow… | 4 | 14 | – | 335.9K |
+| [**GStack**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/gstack/) | Engineering company powered by gstack workflow skills — distinct cognitive modes for… | 5 | 27 | 1 | 143.3K |
+| [**Fullstack Forge**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/fullstack-forge/) | A full-service software development consultancy with 66 specialized skills covering 12… | 49 | 66 | 10 | 12.7K |
+| [**ClawTeam Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-engineering/) | Agentic software engineering through self-organizing multi-agent teams that plan, build… | 5 | 1 | – | 5.6K |
 | [**RedOak Review**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/redoak-review/) | A boutique code quality, design, and security review agency powered by pragmatic… | 5 | 6 | 1 | 3.9K |
 
 <details>
-<summary><b>Show 32 more</b></summary>
+<summary><b>Show 31 more</b></summary>
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -145,7 +145,6 @@ Engineering teams that plan, build, review and ship.
 | [**PaperclipAI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/boosey-gclip/) | PaperclipAI company package combining gstack engineering rigor with company-level… | 13 | 37 | – | – |
 | [**Product Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/pierrecorbay-product-studio/) | Lean engineering company powered by gstack workflow skills - distinct cognitive modes for… | 7 | 25 | 1 | – |
 | [**RetroStudio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/slbailey-retro-studio/) | AI broadcast operations company for RetroVue — simulated linear TV network design and… | 25 | 37 | 6 | – |
-| [**Solo CTO Workspace**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/tretail-company/) | One developer supervising Claude Code agents with a human plan-approval gate before any… | 4 | – | – | – |
 | [**Stackryze**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/vishnubyrraju-stackryze-paperclip/) | Open, free, reliable infrastructure for 13,000+ developers across 110+ countries… | 18 | 10 | 5 | – |
 | [**Teck Monorepo Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/teck-lab-teck-monorepo/) | Paperclip-managed engineering company for the Teck Nx monorepo. | 8 | 51 | – | – |
 | [**Teck Platform Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/teck-lab-teck-agents/) | Agentic software engineering team for the Teck platform — a .NET 10 microservices… | 25 | 5 | 3 | – |
@@ -162,7 +161,7 @@ Audits, reverse engineering and secure development.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Trail of Bits Security**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/trail-of-bits-security/) | A prestigious security auditing and verification firm with expertise in smart contract… | 28 | 35 | 5 | 8K |
+| [**Trail of Bits Security**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/trail-of-bits-security/) | A prestigious security auditing and verification firm with expertise in smart contract… | 28 | 35 | 5 | 8.8K |
 | [**Bulwark Security**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-bulwark-security/) | A defensive security audit and advisory firm that scopes authorized assessments, models… | 6 | 3 | 2 | 2 |
 | [**Citadel Audit Group**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-citadel-audit/) | A deep-audit security verification firm. Four practice teams — smart contracts… | 14 | 15 | 4 | 2 |
 | [**Sentinel Review Board**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-sentinel-review-board/) | An independent code-review firm that examines submitted changes for security… | 5 | 3 | 1 | 2 |
@@ -175,9 +174,9 @@ Science, intelligence digests and research labs.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**K-Dense Science Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/kdense-science-lab/) | A multi-disciplinary scientific research institute powered by 177 specialized skills… | 54 | 177 | 11 | 56K |
-| [**ClawTeam Research Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-research-lab/) | Autonomous AI research automation through coordinated multi-agent teams that conduct… | 4 | 1 | – | 5.5K |
-| [**Aeon Intelligence**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/aeon-intelligence/) | Autonomous AI intelligence company powered by Aeon — runs research, engineering, crypto… | 4 | 32 | – | 787 |
+| [**K-Dense Science Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/kdense-science-lab/) | A multi-disciplinary scientific research institute powered by 177 specialized skills… | 54 | 177 | 11 | 60.2K |
+| [**ClawTeam Research Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-research-lab/) | Autonomous AI research automation through coordinated multi-agent teams that conduct… | 4 | 1 | – | 5.6K |
+| [**Aeon Intelligence**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/aeon-intelligence/) | Autonomous AI intelligence company powered by Aeon — runs research, engineering, crypto… | 4 | 32 | – | 805 |
 | [**Helios Intelligence**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-helios-intelligence/) | An always-on intelligence company that runs continuous research, signal engineering, and… | 5 | 11 | 2 | 2 |
 | [**Helix Research Institute**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-helix-research-institute/) | A multi-disciplinary computational research institute that turns scientific questions… | 21 | 28 | 5 | 2 |
 
@@ -203,14 +202,14 @@ Games, media and creative production.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Donchitos Game Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning… | 49 | 37 | 7 | 34.5K |
-| [**MiniMax Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/minimax-studio/) | Full-service digital studio that builds apps, creates visual effects, and produces… | 5 | 10 | – | 13.8K |
+| [**Donchitos Game Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning… | 49 | 37 | 7 | 42.8K |
+| [**MiniMax Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/minimax-studio/) | Full-service digital studio that builds apps, creates visual effects, and produces… | 5 | 10 | – | 14K |
 | [**TÂCHES Creative**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/taches-creative/) | A creative strategy and meta-skills agency specializing in thinking frameworks, research… | 6 | 35 | 2 | 2K |
 | [**Slope Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/dasein108-company/) | Organization-mode Slope Studio growth company for unlocking YouTube monetization. | 8 | – | – | 3 |
 | [**Aurora Creative Agency**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-aurora-creative/) | A brand and content agency that turns raw business goals into positioning, campaigns, and… | 6 | 3 | 2 | 2 |
 
 <details>
-<summary><b>Show 9 more</b></summary>
+<summary><b>Show 8 more</b></summary>
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -221,7 +220,6 @@ Games, media and creative production.
 | [**Quillhouse Media**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-quillhouse-media/) | A multi-format publishing house that turns one editorial vision into books, a recurring… | 9 | 5 | 3 | 2 |
 | [**Short-Form Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-short-form-studio/) | An analytics-driven short-form video studio that plans, produces, and publishes vertical… | 9 | 5 | 3 | 2 |
 | [**Loopy AI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/construct-ai-primary-loopy-ai/) | Creative AI, content generation, and artistic applications | 6 | 10 | 1 | 1 |
-| [**Gratifire**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/slbailey-gratifire-game-studio/) | Game design studio building the Gratifire iOS game with React — coordinated AI agents for… | 37 | 37 | 5 | – |
 | [**Shoshin**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/00pz-shoshin/) | Multi-niche short-form social media content engine. Produces platform-native content for… | 2 | 22 | – | – |
 
 </details>
@@ -236,10 +234,10 @@ Product, consulting, finance and whole agencies.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Agency Agents**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/agency-agents/) | A complete AI agency with 167 specialized agents across 10 divisions — engineering… | 167 | – | 10 | 166.3K |
-| [**Product Compass Consulting**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/product-compass-consulting/) | Full-service AI product management consultancy with 65 specialized skills covering… | 48 | 65 | 8 | 27.7K |
-| [**ClawTeam Capital**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-capital/) | AI-powered investment analysis through specialized multi-agent teams that research… | 7 | 1 | – | 5.5K |
-| [**Open Accountant**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/openaccountant-paperclip/) | AI-powered accounting department for autonomous companies. Tracks revenue, expenses… | 2 | – | – | 111 |
+| [**Agency Agents**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/agency-agents/) | A complete AI agency with 167 specialized agents across 10 divisions — engineering… | 167 | – | 10 | 174K |
+| [**Product Compass Consulting**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/product-compass-consulting/) | Full-service AI product management consultancy with 65 specialized skills covering… | 48 | 65 | 8 | 28.7K |
+| [**ClawTeam Capital**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-capital/) | AI-powered investment analysis through specialized multi-agent teams that research… | 7 | 1 | – | 5.6K |
+| [**Open Accountant**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/openaccountant-paperclip/) | AI-powered accounting department for autonomous companies. Tracks revenue, expenses… | 2 | – | – | 152 |
 | [**Solo Pack**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/l1l1thly-solo-pack/) | The minimum viable PetAgent — one coordinator, one executor, one psychologist sidecar. | 3 | – | – | 11 |
 
 <details>
@@ -287,13 +285,25 @@ Product, consulting, finance and whole agencies.
 <sub><a href="https://t-ai-labs.github.io/awesome-paperclip-companies/?category=business">Filter and sort Business on the site →</a></sub>
 
 
+## Org structures
+
+Every agent names who it reports to, so each company has an org chart of its own shape: how many levels it has from the top lead down, and how many agents one lead manages directly. In 7 companies one lead manages 16 or more. Within a shape the companies go by stars, which shows what people pick, not what works best.
+
+| Shape | What it means | Companies | Most starred |
+| :--- | :--- | ---: | :--- |
+| **Flat** | One lead with everyone else reporting to it directly, or no lead at all. | 45 | [Superpowers Dev Shop](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/superpowers/), [MiniMax Studio](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/minimax-studio/), [ClawTeam Capital](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-capital/) |
+| **Two levels of leads** | A lead over team leads, who lead the rest. | 42 | [GStack](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/gstack/), [Product Compass Consulting](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/product-compass-consulting/), [AgentSys Engineering](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/agentsys-engineering/) |
+| **Deep** | Four or more levels, from the top lead down to the agents who do the work. | 14 | [Agency Agents](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/agency-agents/), [K-Dense Science Lab](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/kdense-science-lab/), [Donchitos Game Studio](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) |
+
+Research on teams of AI agents finds that the best setup depends on the task. A lead that checks the work holds errors back, work that has to happen step by step gains little from more agents, adding agents helps only up to a point, and the gains of multi-agent setups on popular benchmarks are often small ([Kim et al.](https://arxiv.org/abs/2512.08296), [Qian et al.](https://arxiv.org/abs/2406.07155), [Cemri et al.](https://arxiv.org/abs/2503.13657)). None of these studies tested Paperclip companies. The [structures page](https://t-ai-labs.github.io/awesome-paperclip-companies/structures/) sums them up and lets you filter the list by shape.
+
 ## How every company is tested
 
-1. **Found.** A GitHub search finds every `COMPANY.md` of the Agent Companies format. Only packages with an English description, a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not.
-2. **Tested.** Every week, CI imports each package as a dry run into a throwaway Paperclip. Last run: 2026-11-03 on Paperclip 2026.1023.0.
+1. **Found.** Every night a GitHub search finds every `COMPANY.md` of the Agent Companies format. Only packages with an English description, a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not. New finds are added on their own.
+2. **Tested.** Every night, CI imports each package as a dry run into a throwaway Paperclip. Last run: 2026-11-03 on Paperclip 2026.1023.0.
 3. **Dropped.** A package that fails after one retry leaves the list until it passes again.
 
-Of the 103 companies, 16 come from the Paperclip catalog and 87 from the community.
+Of the 101 companies, 16 come from the Paperclip catalog and 85 from the community.
 
 > [!IMPORTANT]
 > A dry run shows that Paperclip accepts a package, not that its agents do good work. It is not a security audit, and community packages are not reviewed by hand. Agents act with whatever access you give them, so read a package before you import it.
@@ -309,7 +319,13 @@ A folder of Markdown files in the open <a href="https://companies.io">Agent Comp
 <details>
 <summary><b>What do the columns mean?</b></summary>
 <br>
-<b>Agents, Skills, Teams</b> are the files in the package. <b>Stars</b> are the GitHub stars of the project a company comes from: for the Paperclip catalog the project it was generated from, for the community the repository holding it. Several companies can share one project. The <a href="https://t-ai-labs.github.io/awesome-paperclip-companies/">site</a> also shows levels and update dates, and sorts by every column.
+<b>Agents, Skills, Teams</b> are the files in the package. <b>Stars</b> are the GitHub stars of the project a company comes from: for the Paperclip catalog the project it was generated from, for the community the repository holding it. Several companies can share one project. The <a href="https://t-ai-labs.github.io/awesome-paperclip-companies/">site</a> also shows levels, the most agents under one lead and update dates, sorts by every column, and lists every agent and every skill on their own.
+</details>
+
+<details>
+<summary><b>What does “Needs keys” mean?</b></summary>
+<br>
+Some agents expect a token in their environment before they can work, such as <code>GH_TOKEN</code> or an API key. A package marks each one required or optional. <b>Needs keys</b> means at least one is required, which is true for 5 of the 101 companies; the filter <b>Runs without keys</b> shows the others. Optional keys can still unlock more. Each company page lists them under <i>What you provide</i>.
 </details>
 
 <details>
