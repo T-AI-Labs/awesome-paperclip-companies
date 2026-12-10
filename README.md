@@ -300,7 +300,7 @@ Research on teams of AI agents finds that the best setup depends on the task. A 
 ## How every company is tested
 
 1. **Found.** Every night a GitHub search finds every `COMPANY.md` of the Agent Companies format. Only packages with an English description, a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not. New finds are added on their own.
-2. **Tested.** Every night, CI imports each package as a dry run into a throwaway Paperclip. Last run: 2026-11-03 on Paperclip 2026.1023.0.
+2. **Tested.** Every night, CI imports each package as a dry run into a throwaway Paperclip. Last run: 2026-12-10 on Paperclip 2026.1207.0.
 3. **Dropped.** A package that fails after one retry leaves the list until it passes again.
 
 Of the 101 companies, 16 come from the Paperclip catalog and 85 from the community.
