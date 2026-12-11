@@ -106,8 +106,8 @@ Engineering teams that plan, build, review and ship.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Superpowers Dev Shop**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/superpowers/) | A disciplined software development company powered by the Superpowers workflow… | 4 | 14 | – | 335.9K |
-| [**GStack**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/gstack/) | Engineering company powered by gstack workflow skills — distinct cognitive modes for… | 5 | 27 | 1 | 143.3K |
+| [**Superpowers Dev Shop**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/superpowers/) | A disciplined software development company powered by the Superpowers workflow… | 4 | 14 | – | 336.4K |
+| [**GStack**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/gstack/) | Engineering company powered by gstack workflow skills — distinct cognitive modes for… | 5 | 27 | 1 | 143.6K |
 | [**Fullstack Forge**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/fullstack-forge/) | A full-service software development consultancy with 66 specialized skills covering 12… | 49 | 66 | 10 | 12.7K |
 | [**ClawTeam Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-engineering/) | Agentic software engineering through self-organizing multi-agent teams that plan, build… | 5 | 1 | – | 5.6K |
 | [**RedOak Review**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/redoak-review/) | A boutique code quality, design, and security review agency powered by pragmatic… | 5 | 6 | 1 | 3.9K |
@@ -128,13 +128,13 @@ Engineering teams that plan, build, review and ship.
 | [**Flowsmith Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-flowsmith/) | A phase-gated AI coding company that moves every change through Research, Plan… | 8 | 5 | 2 | 2 |
 | [**Forgeline Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-forgeline-engineering/) | Self-organizing engineering company that decomposes work into dependency-aware tasks… | 5 | 3 | 1 | 2 |
 | [**Launchpad SaaS**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-launchpad-saas/) | A B2B SaaS startup that ships a focused product and grows it product-led, turning raw… | 10 | 5 | 3 | 2 |
+| [**Micronaut Agent Company**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/alvarosanchez-micronaut-agent-company/) | Agent company for Micronaut open-source maintenance that drives a related repository… | 8 | 18 | 1 | 2 |
 | [**Polyglot Consultancy**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-polyglot-consultancy/) | A polyglot software consultancy delivering backend, frontend, mobile, platform, data, and… | 23 | 30 | 6 | 2 |
 | [**Relay Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-relay-engineering/) | A development-lifecycle company that runs software work as a relay — tasks are discovered… | 5 | 8 | 1 | 2 |
 | [**Stackwise Engineering**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-stackwise-engineering/) | An engineering company that ships software through distinct cognitive modes — product… | 5 | 20 | 1 | 2 |
 | [**DomainForge AI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/construct-ai-primary-domainforge-ai/) | Domain knowledge and technical documentation company specializing in code structure… | 54 | 65 | 3 | 1 |
 | [**Hooklift**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/techtrader86-hooklift/) | AI company that reverse-engineers viral Instagram Reels and carousel patterns in a niche… | 5 | 2 | – | 1 |
 | [**IntegrateForge AI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/construct-ai-primary-integrateforge-ai/) | Third-party tool integrations for engineering and construction ecosystem | 21 | 21 | – | 1 |
-| [**Micronaut Agent Company**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/alvarosanchez-micronaut-agent-company/) | Agent company for Micronaut open-source maintenance that drives a related repository… | 8 | 18 | 1 | 1 |
 | [**PromptForge AI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/construct-ai-primary-promptforge-ai/) | Advanced Prompt Engineering & Orchestration Specialists | 23 | 24 | – | 1 |
 | [**QualityForge AI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/construct-ai-primary-qualityforge-ai/) | Testing, debugging, coding excellence, and quality assurance | 38 | 42 | – | 1 |
 | [**SaaSForge AI**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/construct-ai-primary-saasforge-ai/) | Customer onboarding automation, multi-tenant SaaS operations, and customer lifecycle… | 16 | 26 | 2 | 1 |
@@ -174,9 +174,9 @@ Science, intelligence digests and research labs.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**K-Dense Science Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/kdense-science-lab/) | A multi-disciplinary scientific research institute powered by 177 specialized skills… | 54 | 177 | 11 | 60.2K |
+| [**K-Dense Science Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/kdense-science-lab/) | A multi-disciplinary scientific research institute powered by 177 specialized skills… | 54 | 177 | 11 | 60.3K |
 | [**ClawTeam Research Lab**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-research-lab/) | Autonomous AI research automation through coordinated multi-agent teams that conduct… | 4 | 1 | – | 5.6K |
-| [**Aeon Intelligence**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/aeon-intelligence/) | Autonomous AI intelligence company powered by Aeon — runs research, engineering, crypto… | 4 | 32 | – | 805 |
+| [**Aeon Intelligence**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/aeon-intelligence/) | Autonomous AI intelligence company powered by Aeon — runs research, engineering, crypto… | 4 | 32 | – | 806 |
 | [**Helios Intelligence**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-helios-intelligence/) | An always-on intelligence company that runs continuous research, signal engineering, and… | 5 | 11 | 2 | 2 |
 | [**Helix Research Institute**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/ever-works-helix-research-institute/) | A multi-disciplinary computational research institute that turns scientific questions… | 21 | 28 | 5 | 2 |
 
@@ -202,7 +202,7 @@ Games, media and creative production.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Donchitos Game Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning… | 49 | 37 | 7 | 42.8K |
+| [**Donchitos Game Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/donchitos-game-studio/) | Full-service indie game development studio with 49 coordinated AI agents spanning… | 49 | 37 | 7 | 42.9K |
 | [**MiniMax Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/minimax-studio/) | Full-service digital studio that builds apps, creates visual effects, and produces… | 5 | 10 | – | 14K |
 | [**TÂCHES Creative**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/taches-creative/) | A creative strategy and meta-skills agency specializing in thinking frameworks, research… | 6 | 35 | 2 | 2K |
 | [**Slope Studio**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/dasein108-company/) | Organization-mode Slope Studio growth company for unlocking YouTube monetization. | 8 | – | – | 3 |
@@ -234,10 +234,10 @@ Product, consulting, finance and whole agencies.
 
 | Company | What it does | Agents | Skills | Teams | Stars |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [**Agency Agents**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/agency-agents/) | A complete AI agency with 167 specialized agents across 10 divisions — engineering… | 167 | – | 10 | 174K |
+| [**Agency Agents**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/agency-agents/) | A complete AI agency with 167 specialized agents across 10 divisions — engineering… | 167 | – | 10 | 174.2K |
 | [**Product Compass Consulting**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/product-compass-consulting/) | Full-service AI product management consultancy with 65 specialized skills covering… | 48 | 65 | 8 | 28.7K |
 | [**ClawTeam Capital**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/clawteam-capital/) | AI-powered investment analysis through specialized multi-agent teams that research… | 7 | 1 | – | 5.6K |
-| [**Open Accountant**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/openaccountant-paperclip/) | AI-powered accounting department for autonomous companies. Tracks revenue, expenses… | 2 | – | – | 152 |
+| [**Open Accountant**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/openaccountant-paperclip/) | AI-powered accounting department for autonomous companies. Tracks revenue, expenses… | 2 | – | – | 154 |
 | [**Solo Pack**](https://t-ai-labs.github.io/awesome-paperclip-companies/companies/l1l1thly-solo-pack/) | The minimum viable PetAgent — one coordinator, one executor, one psychologist sidecar. | 3 | – | – | 11 |
 
 <details>
@@ -300,7 +300,7 @@ Research on teams of AI agents finds that the best setup depends on the task. A 
 ## How every company is tested
 
 1. **Found.** Every night a GitHub search finds every `COMPANY.md` of the Agent Companies format. Only packages with an English description, a permissive or attribution license and a real license file stay; copies of the catalog, forks and tests do not. New finds are added on their own.
-2. **Tested.** Every night, CI imports each package as a dry run into a throwaway Paperclip. Last run: 2026-12-10 on Paperclip 2026.1207.0.
+2. **Tested.** Every night, CI imports each package as a dry run into a throwaway Paperclip. Last run: 2026-12-11 on Paperclip 2026.1207.0.
 3. **Dropped.** A package that fails after one retry leaves the list until it passes again.
 
 Of the 101 companies, 16 come from the Paperclip catalog and 85 from the community.
